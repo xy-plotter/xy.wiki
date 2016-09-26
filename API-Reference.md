@@ -1,6 +1,6 @@
 ## API Reference
 
-- [`var plotter = require('xy-plotter')`](#plotter)
+- [`var plotter = require('xy-plotter')`](#var-plotter--requirexy-plotter)
   - [`plotter.width`](#plotterwidth)
   - [`plotter.height`](#plotterheight)
   - [`plotter.pen_positions`]()
@@ -29,11 +29,11 @@
     - [`job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`]()
     - [`job.rect(x, y, width, height)`]()
   - [`var serial = plotter.Serial(addresse, options)`]()
-    - [`serial.connected`]()
-    - [`serial.connect()`]()
-    - [`serial.disconnect()`]()
     - [`serial.send(job)`]()
     - [`serial.sendList([job1, job2, ...])`]()
+    - [`serial.connect()`]()
+    - [`serial.disconnect()`]()
+    - [`serial.connected`]()
     - [`serial.sendMessage(message)`]()
   - [`var file = plotter.File()`]()
     - [`file.export(job, path)`]()
@@ -46,8 +46,10 @@
 
 ---
 
-## `var plotter = require('xy-plotter')`
+### `var plotter = require('xy-plotter')`
+The whole XY module.
 ```js
+var plotter = require('xy-plotter');
 ```
 
 ### `plotter.width`
@@ -62,11 +64,11 @@
 ```js
 ```
 
-##### `plotter.pen_positions.up`
+### `plotter.pen_positions.up`
 ```js
 ```
 
-##### `plotter.pen_positions.down`
+### `plotter.pen_positions.down`
 ```js
 ```
 
@@ -78,127 +80,228 @@
 ```js
 ```
 
-##### `job.getName()`
+### `job.getName()`
 ```js
 ```
 
-##### `job.getBuffer()`
+### `job.getBuffer()`
 ```js
 ```
 
-##### `job.addTobuffer(message)`
+### `job.addTobuffer(message)`
 ```js
 ```
 
-##### `job.setSpeed(speedPercent)`
+### `job.setSpeed(speedPercent)`
 ```js
 ```
 
-##### `job.resetSpeed()`
+### `job.resetSpeed()`
 ```js
 ```
 
-##### `job.drawBoundaries()`
+### `job.drawBoundaries()`
 ```js
 ```
 
-##### `job.home()`
+### `job.home()`
 ```js
 ```
 
-##### `job.getPosition()`
+### `job.getPosition()`
 ```js
 ```
 
-##### `job.move(x, y)`
+### `job.move(x, y)`
 ```js
 ```
 
-##### `job.pen(position)`
+### `job.pen(position)`
 ```js
 ```
 
-##### `job.pen_up(force_motion = false)`
+### `job.pen_up(force_motion = false)`
 ```js
 ```
 
-##### `job.pen_down(force_motion = false)`
+### `job.pen_down(force_motion = false)`
 ```js
 ```
 
-##### `job.svg(file)`
+### `job.svg(file)`
 ```js
 ```
 
-##### `job.point(x, y)`
+### `job.point(x, y)`
 ```js
 ```
 
-##### `job.polygon(points)`
+### `job.polygon(points)`
 ```js
 ```
 
-##### `job.line(x1, y1, x2, y2)`
+### `job.line(x1, y1, x2, y2)`
 ```js
 ```
 
-##### `job.ellipse(centerX, centerY, width, height, sides = 100)`
+### `job.ellipse(centerX, centerY, width, height, sides = 100)`
 ```js
 ```
 
-##### `job.circle(centerX, centerY, radius, sides = 100)`
+### `job.circle(centerX, centerY, radius, sides = 100)`
 ```js
 ```
 
-##### `job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`
+### `job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`
 ```js
 ```
 
-##### `job.rect(x, y, width, height)`
+### `job.rect(x, y, width, height)`
 ```js
 ```
 
-### `var serial = plotter.Serial(addresse, options)`
+### `var serial = plotter.Serial(port, options)`
+Instantiate a `serial` object on `port`. 
+
+If `options.verbose` and `options.progressBar` are both set to `true`, the progress bar will show the current command running on the plotter.
+
+When setting `options.disonnectOnJobEnd` to `false`, you will need to call `serial.disconnect()` at the end of the job.
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410', {
+    baudRate: 115200,           // baudrate of the plotter's firmware
+    verbose: false,             // output running commands in the TTY
+    progressBar: true,          // output job progress in the TTY
+    disconnectOnJobEnd: true,   // auto close the serial port at the end of a job
+});
 ```
 
-##### `serial.connected`
+### `serial.send(job)`
+Open the serial port specified in `var serial = plotter.Serial(port, options)`, send a `job` through it and resolve a Promise when the `job` is done.
+
+If `serial.options.disonnectOnJobEnd` is set to `true`, the serial port is automatically closed when the `job` is done.
+
+###### basic chaining
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+var job1 = plotter.Job('job-number-1');
+serial
+  .send(job1)
+  .then(() => {
+    console.log('job-numer-1 is done !');
+  });
 ```
 
-##### `serial.connect()`
+###### multilple job
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+var job1 = plotter.Job('job-number-1');
+var job2 = plotter.Job('job-number-2');
+serial
+  .send(job1)
+  .then(() => {
+    console.log('job-number-1 is done, starting job-number-2 !');
+    serial.send(job2);
+  });
 ```
 
-##### `serial.disconnect()`
+###### manually closing the port
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410', {disonnectOnJobEnd: false});
+
+var job1 = plotter.Job('job-number-1');
+serial
+  .send(job1)
+  .then(() => {
+    console.log('job-numer-1 is done !');
+    serial.disconnect();
+  });
 ```
 
-##### `serial.send(job)`
+
+### `serial.sendList([job1, job2, ...])`
+Open the serial port specified in `var serial = plotter.Serial(port, options)`, send multiples `job`s through it and resolve a Promise when all the `job`s are done.
+
+Set `serial.options.disonnectOnJobEnd` to `false`, to avoid closing the serial port between each job.
+
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410', {disonnectOnJobEnd: false});
+
+var jobs = [
+  plotter.Job('job-number-1'),
+  plotter.Job('job-number-2')
+];
+
+serial
+  .sendList(jobs)
+  .then(() => {
+    console.log('all jobs done !');
+    serial.disconnect();
+  });
 ```
 
-##### `serial.sendList([job1, job2, ...])`
+### `serial.connect()`
+Manually open the serial port specified in `var serial = plotter.Serial(port, options)`
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+serial.connect();
 ```
 
-##### `serial.sendMessage(message)`
+### `serial.disconnect()`
+Manually close the serial port specified in `var serial = plotter.Serial(port, options)`
 ```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+serial.connect();
+// do something
+serial.disconnect();
 ```
+
+### `serial.connected`
+Return `true` of `false` depending on whether the serial port is open or not.
+
+Note that when connecting the plotter is going home before handshaking, so you should test if `serial.connected == true` before doing something hacky on the serial port.
+
+```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+serial.connect();
+console.log(serial.connected); // true 
+
+serial.disconnect();
+console.log(serial.connected); // false
+```
+
+### `serial.sendMessage(message)`
+Send a custom `message` through the serial port specified in `var serial = plotter.Serial(port, options)`. Useful if you modify the plotter's firmware.
+
+Note that you'll need to have the port open in order to send the message.
+```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+var hackyCommand = 'G28';
+if (!serial.connected) {
+  serial.connect();
+}
+serial.sendMessage(hackyCommand);
+```
+
 
 ### `var file = plotter.File()`
 ```js
 ```
 
-##### `file.export(job, path)`
+### `file.export(job, path)`
 ```js
 ```
 
-##### `file.save(job, path)`
+### `file.save(job, path)`
 ```js
 ```
 
-##### `file.load(path)`
+### `file.load(path)`
 ```js
 ```
 
@@ -206,14 +309,14 @@
 ```js
 ```
 
-##### `stats.getDistance()`
+### `stats.getDistance()`
 ```js
 ```
 
-##### `stats.getDuration()`
+### `stats.getDuration()`
 ```js
 ```
 
-##### `stats.getBenchmark()`
+### `stats.getBenchmark()`
 ```js
 ```
