@@ -4,7 +4,7 @@
   - [`plotter.width`](#plotterwidth)
   - [`plotter.height`](#plotterheight)
   - [`plotter.pen_positions`](#plotterpen_positions)
-  - [`plotter.decimals`](plotterdecimals)
+  - [`plotter.decimals`](#plotterdecimals)
   - [`var job = plotter.Job(jobName)`](#)
     - [`job.getName()`](#)
     - [`job.getBuffer()`](#)
