@@ -8,7 +8,6 @@
     - [`plotter.pen_positions.up`]()
     - [`plotter.pen_positions.down`]()
   - [`plotter.decimals`]()
-
   - [`var job = plotter.Job(jobName)`]()
     - [`job.getName()`]()
     - [`job.getBuffer()`]()
@@ -30,7 +29,6 @@
     - [`job.circle(centerX, centerY, radius, sides = 100)`]()
     - [`job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`]()
     - [`job.rect(x, y, width, height)`]()
-
   - [`var serial = plotter.Serial(addresse, options)`]()
     - [`serial.connected`]()
     - [`serial.connect()`]()
@@ -38,12 +36,10 @@
     - [`serial.send(job)`]()
     - [`serial.sendList([job1, job2, ...])`]()
     - [`serial.sendMessage(message)`]()
-
   - [`var file = plotter.File()`]()
     - [`file.export(job, path)`]()
     - [`file.save(job, path)`]()
     - [`file.load(path)`]()
-
   - [`var stats = plotter.Stats()`]()
     - [`stats.getDistance()`]()
     - [`stats.getDuration()`]()
