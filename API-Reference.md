@@ -1,9 +1,8 @@
 ## API Reference
 
-- [`var plotter = require('xy-plotter')`]()
-  - [`plotter.width`]()
-  - [`plotter.height`]()
-  - [`plotter.height`]()
+- [`var plotter = require('xy-plotter')`](plotter)
+  - [`plotter.width`](plotter#plotterwidth)
+  - [`plotter.height`](plotter#plotterheight)
   - [`plotter.pen_positions`]()
     - [`plotter.pen_positions.up`]()
     - [`plotter.pen_positions.down`]()
