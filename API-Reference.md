@@ -4,8 +4,6 @@
   - [`plotter.width`](#plotterwidth)
   - [`plotter.height`](#plotterheight)
   - [`plotter.pen_positions`]()
-    - [`plotter.pen_positions.up`]()
-    - [`plotter.pen_positions.down`]()
   - [`plotter.decimals`]()
   - [`var job = plotter.Job(jobName)`]()
     - [`job.getName()`]()
@@ -47,33 +45,43 @@
 ---
 
 ### `var plotter = require('xy-plotter')`
-The whole XY module.
+Instantiate this whole XY-plotter module.
 ```js
 var plotter = require('xy-plotter');
 ```
 
 ### `plotter.width`
+Return the width of the plotter's drawing area. Default is 310 mm.
 ```js
+var plotter = require('xy-plotter');
+
+console.log(plotter.width); // 310
 ```
 
 ### `plotter.height`
+Return the height of the plotter's drawing area. Default is 380 mm.
 ```js
+var plotter = require('xy-plotter');
+
+console.log(plotter.height); // 380
 ```
 
 ### `plotter.pen_positions`
+Return an object containing the configuration of the pen holder angles (in degrees).
 ```js
+var plotter = require('xy-plotter');
+
+console.log(plotter.pen_positions); // {up: 0, down: 90}
 ```
 
-### `plotter.pen_positions.up`
-```js
-```
-
-### `plotter.pen_positions.down`
-```js
-```
 
 ### `plotter.decimals`
+Return the number of decimals kept by the plotter after rounding values. A value of `2` means that `3.141592653589793` will become `3.14`.
+
 ```js
+var plotter = require('xy-plotter');
+
+console.log(plotter.decimals); // 2
 ```
 
 ### `var job = plotter.Job(jobName)`
