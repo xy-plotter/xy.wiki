@@ -124,7 +124,7 @@ var job = plotter.Job('my-awesome-drawing');
 job.setSpeed(0.1); // veeeery slooow
 job.setSpeed(1);   // blazing fast, and quite dangerous
 ```
-Here is a benchmark to detail some real world values with different speed settings :
+Here is a benchmark describing some real world values with different speed settings :
 
 | `speedPercent` | real world speed |
 | :---: | :---: |
