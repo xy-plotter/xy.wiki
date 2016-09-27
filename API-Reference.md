@@ -34,9 +34,9 @@
     - [`serial.connected`](#serialconnected)
     - [`serial.sendMessage(message)`](#serialsendmessagemessage)
   - [`var file = plotter.File()`](#)
-    - [`file.export(job, path)`](#)
     - [`file.save(job, path)`](#)
     - [`file.load(path)`](#)
+    - [`file.export(job, path, options)`](#)
   - [`var stats = plotter.Stats(job)`](#var-stats--plotterstatsjob)
     - [`stats.getDistance()`](#statsgetdistance)
     - [`stats.getDuration()`](#statsgetduration)
@@ -476,19 +476,46 @@ serial.sendMessage(hackyCommand);
 
 
 ### `var file = plotter.File()`
+Instantiate the `plotter.File()` module, which handles all file manipulations, such as saving/loading job or exporting images.
 ```js
-```
-
-### `file.export(job, path)`
-```js
+var plotter = require('xy-plotter');
+var file = plotter.File();
 ```
 
 ### `file.save(job, path)`
 ```js
+var plotter = require('xy-plotter');
+var file = plotter.File();
+
+var job = plotter.Job('my-drawing');
+file.save(job, '/path/to/the/file.json');
 ```
 
 ### `file.load(path)`
 ```js
+var plotter = require('xy-plotter');
+var file = plotter.File();
+
+var job = file.load('/path/to/the/file.json');
+```
+
+### `file.export(job, path, options)`
+_work in progress_
+
+Export the specified `job` as an image file. The optional `options` argument is specified in the example below.
+```js
+var plotter = require('xy-plotter');
+var file = plotter.File();
+var job = plotter.Job('my-drawing');
+
+file.export(job, '/path/to/the/image.png', {
+  width: plotter.width,   //  width of the image in px
+  height: plotter.height, //  height of the image in px
+  scale: 4,               //  resize factor of the image
+  stroke: '#000',         //  color of the real-world pen
+  background: '#FFF',     //  color of the real-world paper
+  strokeWeight: 1,        //  weight of the real-world pen in px
+});
 ```
 
 ### `var stats = plotter.Stats(job)`
