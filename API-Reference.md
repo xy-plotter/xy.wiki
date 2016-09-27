@@ -11,8 +11,8 @@
     - [`job.setSpeed(speedPercent)`](#jobsetspeedspeedpercent)
     - [`job.resetSpeed()`](#jobresetspeed)
     - ~~[`job.getPosition()`](#jobgetposition)~~
-    - [`job.pen_up(force_motion = false)`](#jobpen_upforce_motion)
-    - [`job.pen_down(force_motion = false)`](#jobpen_downforce_motion)
+    - [`job.pen_up(force_motion = false)`](#jobpen_upforce_motion--false)
+    - [`job.pen_down(force_motion = false)`](#jobpen_downforce_motion--false)
     - [`job.pen(position)`](#jobpenposition)
     - [`job.move(x, y)`](#jobmovex-y)
     - [`job.home()`](#jobhome)
