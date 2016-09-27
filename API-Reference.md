@@ -37,7 +37,7 @@
     - [`file.export(job, path)`](#)
     - [`file.save(job, path)`](#)
     - [`file.load(path)`](#)
-  - [`var stats = plotter.Stats()`](#)
+  - [`var stats = plotter.Stats(job)`](#)
     - [`stats.getDistance()`](#)
     - [`stats.getDuration()`](#)
     - [`stats.getBenchmark()`](#)
@@ -491,18 +491,97 @@ serial.sendMessage(hackyCommand);
 ```js
 ```
 
-### `var stats = plotter.Stats()`
+### `var stats = plotter.Stats(job)`
+Instantiate a `stats` object for the specified `job`. The `stats` object handle all sorts of stats and infos calculation, such as the `job`'s estimated duration or the distance travelled by the pen.
 ```js
+var plotter = require('xy-plotter');
+var job = plotter.Job('my-drawing');
+var stats = plotter.Stats(job);
 ```
 
 ### `stats.getDistance()`
+Return the distance travelled by the pen during the `job` specified in the `stats` object.
 ```js
+var plotter = require('xy-plotter');
+var job = plotter.Job('my-drawing');
+var stats = plotter.Stats(job);
+
+console.log('The pen will travel ' + stats.getDistance() + 'mm during this job');
 ```
 
 ### `stats.getDuration()`
+Return an object which contains informations about the duration of the `job` specified in the `stats` object.
 ```js
+var plotter = require('xy-plotter');
+var job = plotter.Job('my-drawing');
+var stats = plotter.Stats(job);
+
+console.log(stats.getDuration());
+/* { 
+  estimation: { 
+    value: 1641, 
+    formatted: '00:27:21' 
+  },
+  min: { 
+    value: 1476.9, 
+    formatted: '00:24:36' 
+  },
+  max: { 
+    value: 1805.1, 
+    formatted: '00:30:05' 
+  } 
+} */
 ```
 
 ### `stats.getBenchmark()`
+
+Return an object which contains the benchmark used to estimate the duration of the any `job`.
+
+Please note that this benchmark has been made with my very own setup, and may differ on other setups.
+
 ```js
+var plotter = require('xy-plotter');
+var job = plotter.Job('my-drawing');
+var stats = plotter.Stats(job);
+
+console.log(stats.getBenchmark());
+/* {
+  // benchmark with a movement distance of 380mm
+  duration: [
+    // depending on the length of the segment, the default none-linear
+    // duration varies between 10s and 36s, averaging to 23s
+    {speedSetting: null, seconds: 23, min: 10, max: 36},
+    // linear speeds
+    {speedSetting:  0.1, seconds: 35},
+    {speedSetting:  0.2, seconds: 32},
+    {speedSetting:  0.3, seconds: 28},
+    {speedSetting:  0.4, seconds: 25},
+    {speedSetting:  0.5, seconds: 22},
+    {speedSetting:  0.6, seconds: 18},
+    {speedSetting:  0.7, seconds: 15},
+    {speedSetting:  0.8, seconds: 12},
+    {speedSetting:  0.9, seconds: 8},
+    {speedSetting:  1.0, seconds: 5}
+  ],
+  speed: {
+    values: [
+      // depending on the length of the segment, the default non-linear speed
+      // varies between 10.56mm/s and 38mm/s, averaging to 24.28mm/s
+      {speedSetting: null, mmPerSecond: 24.28, min: 10.56, max: 38},
+      // linear speeds
+      {speedSetting:  0.1, mmPerSecond: 10.86},
+      {speedSetting:  0.2, mmPerSecond: 11.88},
+      {speedSetting:  0.3, mmPerSecond: 13.57},
+      {speedSetting:  0.4, mmPerSecond: 15.2},
+      {speedSetting:  0.5, mmPerSecond: 17.27},
+      {speedSetting:  0.6, mmPerSecond: 21.11},
+      {speedSetting:  0.7, mmPerSecond: 25.33},
+      {speedSetting:  0.8, mmPerSecond: 31.67},
+      {speedSetting:  0.9, mmPerSecond: 47.5},
+      {speedSetting:  1.0, mmPerSecond: 76},
+    ],
+    interpolate: function(x) { return 1.3145 * Math.exp(3.8312 * x)   5435; },
+    lerp: function(x) { return 58.2018 - x; }
+  }
+} */
 ```
