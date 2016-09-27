@@ -114,7 +114,7 @@ console.log('this job has' + commands.length + 'commands !');
 ```
 
 ### `job.setSpeed(speedPercent)`
-Set the speed movement of the plotter. By default the firmware implements a non-linear speed curve to avoid position shifting, but the some jobs will require a more fine tuning of the speed. `speedPercent` is between `0` and `1`.
+Set the speed movement of the plotter. By default the firmware implements a non-linear speed curve to avoid position shifting, but some jobs will require a more fine tuned speed. `speedPercent` needs to be between `0` and `1`.
 
 ```js
 var job = plotter.Job('my-awesome-drawing');
