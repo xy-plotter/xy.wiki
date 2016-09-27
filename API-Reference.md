@@ -1,3 +1,4 @@
+## Table Of Contents
 - [`var plotter = require('xy-plotter')`](#var-plotter--requirexy-plotter)
   - [`plotter.width`](#plotterwidth)
   - [`plotter.height`](#plotterheight)
