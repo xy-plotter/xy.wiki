@@ -8,24 +8,25 @@
   - [`var job = plotter.Job(jobName)`](#)
     - [`job.getName()`](#)
     - [`job.getBuffer()`](#)
-    - [`job.addTobuffer(message)`](#)
     - [`job.setSpeed(speedPercent)`](#)
     - [`job.resetSpeed()`](#)
-    - [`job.drawBoundaries()`](#)
-    - [`job.home()`](#)
-    - [`job.getPosition()`](#)
-    - [`job.move(x, y)`](#)
-    - [`job.pen(position)`](#)
+    - ~~[`job.getPosition()`](#)~~
     - [`job.pen_up(force_motion = false)`](#)
     - [`job.pen_down(force_motion = false)`](#)
-    - [`job.svg(file)`](#)
+    - [`job.pen(position)`](#)
+    - [`job.move(x, y)`](#)
+    - [`job.home()`](#)
+    - [`job.drawBoundaries()`](#)
     - [`job.point(x, y)`](#)
-    - [`job.polygon(points)`](#)
     - [`job.line(x1, y1, x2, y2)`](#)
-    - [`job.ellipse(centerX, centerY, width, height, sides = 100)`](#)
-    - [`job.circle(centerX, centerY, radius, sides = 100)`](#)
     - [`job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`](#)
     - [`job.rect(x, y, width, height)`](#)
+    - [`job.quad(x1, y1, x2, y2, x3, y3, x4, y4)`](#)
+    - [`job.polygon(points)`](#)
+    - [`job.circle(centerX, centerY, radius, sides = 100)`](#)
+    - [`job.ellipse(centerX, centerY, width, height, sides = 100)`](#)
+    - [`job.svg(file)`](#)
+    - [`job.addToBuffer(message)`](#)
   - [`var serial = plotter.Serial(addresse, options)`](#var-serial--plotterserialport-options)
     - [`serial.send(job)`](#serialsendjob)
     - [`serial.sendList([job1, job2, ...])`](#serialsendlistjob1-job2-)
@@ -85,87 +86,263 @@ console.log(plotter.decimals); // 2
 ```
 
 ### `var job = plotter.Job(jobName)`
+Instantiate a new `job` with the name `jobName`.
+
+This abstraction is from far the more important of the whole module, as it will handle all the drawing API and the commands buffer.
+
+It is by design very similar to the [Processing API](https://processing.org/reference/).
+
 ```js
+var job = plotter.Job('my-awesome-drawing');
 ```
 
 ### `job.getName()`
+Return the name of the `job`.
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+console.log(job.getName()); // my-awesome-drawing
 ```
 
 ### `job.getBuffer()`
+Return the commands buffer of the `job`.
 ```js
-```
+var job = plotter.Job('my-awesome-drawing');
 
-### `job.addTobuffer(message)`
-```js
+var commands = job.getBUffer();
+console.log('this job has' + commands.length + 'commands !');
 ```
 
 ### `job.setSpeed(speedPercent)`
+Set the speed movement of the plotter. By default the firmware implements a non-linear speed curve to avoid position shifting, but the some jobs will require a more fine tuning of the speed. `speedPercent` is between `0` and `1`.
+
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.setSpeed(0.1); // veeeery slooow
+job.setSpeed(1);   // blazing fast, and quite dangerous
 ```
+Here are some benchmark to detail some real world values with different speed settings :
+
+| `speedPercent` | real world speed |
+| :---: | :---: |
+|  0.1 | 10.86 mm/s |
+|  0.2 | 11.88 mm/s |
+|  0.3 | 13.57 mm/s |
+|  0.4 | 15.2 mm/s |
+|  0.5 | 17.27 mm/s |
+|  0.6 | 21.11 mm/s |
+|  0.7 | 25.33 mm/s |
+|  0.8 | 31.67 mm/s |
+|  0.9 | 47.5 mm/s |
+|  1.0 | 76 mm/s |
+
+By comparison, the default non-linear speed varies between `10.56 mm/s` and `38 mm/s`.
+
 
 ### `job.resetSpeed()`
+Reset the speed of the plotter to its default non-linear behavior.
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.resetSpeed();
 ```
 
-### `job.drawBoundaries()`
-```js
-```
-
-### `job.home()`
-```js
-```
-
-### `job.getPosition()`
-```js
-```
-
-### `job.move(x, y)`
-```js
-```
-
-### `job.pen(position)`
-```js
-```
+### ~~`job.getPosition()`~~
+*work in progress*
 
 ### `job.pen_up(force_motion = false)`
+Lift up the plotter's pen by moving its servo to `plotter.pen_positions.up` degrees.
+
+If `force_motion` is set to `true`, the plotter will attempt to lift its pen even if it considers it already lift up.
+
+Note that the plotter will begin by default with its pen lift up.
+
+###### basic example
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.pen_up();
+job.move(100, 200);
+job.pen_up(true); // just to be sure...
+job.move(200, 200);
+```
+
+###### the same example, with chaining
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.pen_up()
+   .move(100, 200)
+   .pen_up(true) // just to be sure...
+   .move(200, 200);
 ```
 
 ### `job.pen_down(force_motion = false)`
+Lower down the plotter's pen by moving its servo to `plotter.pen_positions.down` degrees.
+
+If `force_motion` is set to `true`, the plotter will attempt to lower its pen even if it considers it already lowered.
+
+Note that the plotter will begin by default with its pen lift up.
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.pen_up().move(plotter.width / 2, plotter.height / 2);
+job.pen_down().move(0, 0);
+
 ```
 
-### `job.svg(file)`
+### `job.pen(position)`
+Set the position of the pen's servo to a specific `position` value (in degrees). Useful for pressure related drawings.
+
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+var x = 0, y = 0;
+for (var a = 0; a < 90; a++) {
+  job.pen(a).move(x, y);
+  x += 10;
+  y += 20;
+}
+```
+
+### `job.move(x, y)`
+Move the plotter to the `x, y` coordinates. All values are expressed in millimeters.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.move(100, 200);
+```
+
+### `job.home()`
+Send the plotter to its `0, 0` home position, pen up.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.home();
+```
+
+### `job.drawBoundaries()`
+Draw the extreme limits of the plotter's drawable area.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.drawBoundaries();
 ```
 
 ### `job.point(x, y)`
+Draw a point at the specified `x, y` coordinates.
 ```js
-```
+var job = plotter.Job('my-awesome-drawing');
 
-### `job.polygon(points)`
-```js
+var x = plotter.width / 2;
+var y = plotter.height / 2;
+for (var i = 0; i < 1000; i++) {
+    job.point(x + (Math.random() * 100), y + (Math.random() * 100));
+}
 ```
 
 ### `job.line(x1, y1, x2, y2)`
+Draw a line between the point `x1, y1` and the point `x2, y2`.
 ```js
-```
+var job = plotter.Job('my-awesome-drawing');
 
-### `job.ellipse(centerX, centerY, width, height, sides = 100)`
-```js
-```
-
-### `job.circle(centerX, centerY, radius, sides = 100)`
-```js
+job.line(0, 0, 50, 0);
 ```
 
 ### `job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`
+Draw a triangle between the points `x1, y1`, `x2, y2` and `x3, y3`. 
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+var a = {x: 100, y: 200};
+var b = {x: 200, y: 200};
+var c = {x: 100, y: 100};
+job.triangle(a.x, a.y, b.x, b.y, c.x, c.y);
 ```
 
 ### `job.rect(x, y, width, height)`
+Draw a rectangle of dimensions `width`*`height` at the coordinates `x, y` from its bottom top left corner.
 ```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.rect(plotter.width / 2, plotter.height / 2, 100, 200);
+```
+
+### `job.quad(x1, y1, x2, y2, x3, y3, x4, y4)`
+Draw a quadrilateral between the points `x1, y1`, `x2, y2`, `x3, y3` and `x4, y4`.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+var points = [];
+for (var i = 0; i < 4; i++) {
+  var point = {
+    x : Math.random() * plotter.width,
+    y : Math.random() * plotter.height
+  };
+  points.push(point);
+}
+
+job.quad(points[0].x, points[0].y, points[1].x, points[1].y, points[2].x, points[2].y, points[3].x, points[3].y);
+```
+
+### `job.polygon(points)`
+Draw a closed polygon given an array of `point`, where `point` is an object with a `x` and a `y` key.
+
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+var points = [];
+for (var i = 0; i < 100; i++) {
+  var point = {
+    x : Math.random() * plotter.width,
+    y : Math.random() * plotter.height
+  };
+  points.push(point);
+}
+
+job.polygon(points);
+```
+
+### `job.circle(centerX, centerY, radius, sides = 100)`
+Draw a circle of radius `radius` at the coordinates `centerX, centerY`. The optional parameter `sides` allows to control the resolution of the circle.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+var x = plotter.width / 2;
+var y = plotter.height / 2;
+
+job.circle(x, y, 50);
+job.circle(x, y, 50, 3); // this is in fact a triangle
+```
+
+### `job.ellipse(centerX, centerY, width, height, sides = 100)`
+Draw an ellipse of dimensions `width`*`height` at the coordinates `centerX, centerY`. The optional parameter `sides` allows to control the resolution of the ellipse.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.ellipse(10, 100, 50, 10);
+job.ellipse(100, 10, 50, 10, 8); // an ellipse with 8 sides
+```
+
+### `job.svg(path)`
+_work in progress_
+
+Draw the specified `.svg` file.
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.svg('heart.svg');
+```
+
+### `job.addToBuffer(message)`
+Add the specified `message` to the `job`'s buffer. Useful if you modify the plotter's firmware.
+
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+var GCode = 'G28'
+job.addToBuffer(GCode);
 ```
 
 ### `var serial = plotter.Serial(port, options)`
