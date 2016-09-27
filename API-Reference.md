@@ -37,10 +37,10 @@
     - [`file.export(job, path)`](#)
     - [`file.save(job, path)`](#)
     - [`file.load(path)`](#)
-  - [`var stats = plotter.Stats(job)`](#)
-    - [`stats.getDistance()`](#)
-    - [`stats.getDuration()`](#)
-    - [`stats.getBenchmark()`](#)
+  - [`var stats = plotter.Stats(job)`](#var-stats--plotterstatsjob)
+    - [`stats.getDistance()`](#statsgetdistance)
+    - [`stats.getDuration()`](#statsgetduration)
+    - [`stats.getBenchmark()`](#statsgetbenchmark)
 
 ---
 
