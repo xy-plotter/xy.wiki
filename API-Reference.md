@@ -15,6 +15,7 @@
     - [`job.pen(position)`](#jobpenposition)
     - [`job.move(x, y)`](#jobmovex-y)
     - [`job.home()`](#jobhome)
+    - [`job.wait()`](#jobwait)
     - [`job.drawBoundaries()`](#jobdrawboundaries)
     - [`job.point(x, y)`](#jobpointx-y)
     - [`job.line(x1, y1, x2, y2)`](#joblinex1-y1-x2-y2)
@@ -221,6 +222,43 @@ Send the plotter to its `0, 0` home position, pen up.
 var job = plotter.Job('my-awesome-drawing');
 
 job.home();
+```
+
+### `job.wait()`
+Insert a wait instruction in the `job` buffer. When reaching this instruction, the plotter will wait until you hit <kbd>enter</kbd> in your TTY. Useful if you want to change the pen or the papier in the middle of a job.
+
+You can override the default waiting behavior by specifying a function returning a [Promise object](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise).
+###### basic example
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+// draw a first rectangle
+job.rect(50, 50, 20, 20);
+
+// wait until user resume the job
+job.wait();
+
+// draw a second rectangle with another pen
+job.rect(55, 55, 20, 20);
+```
+
+###### the same example, with a custom promise
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+// draw a first rectangle
+job.rect(50, 50, 20, 20);
+
+// wait until the promise resolves
+job.wait(function() {
+  return new Promise(resolve, reject) {
+    if (ok) resolve();
+    else reject();
+  });
+});
+
+// draw a second rectangle with another pen
+job.rect(55, 55, 20, 20);
 ```
 
 ### `job.drawBoundaries()`
