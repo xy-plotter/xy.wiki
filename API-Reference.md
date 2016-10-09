@@ -1,9 +1,9 @@
 ## Table Of Contents
-- [`var plotter = require('xy-plotter')`](#var-plotter--requirexy-plotter)
+- [`var plotter = require('xy-plotter')(opts)`](#var-plotter--requirexy-plotter)
   - [`plotter.width`](#plotterwidth)
   - [`plotter.height`](#plotterheight)
-  - [`plotter.pen_positions`](#plotterpen_positions)
-  - [`plotter.decimals`](#plotterdecimals)
+  - [`plotter.config`](#plotterconfig)
+  - [`plotter.defaultConfig`](#plotterdefaultconfig)
   - [`var job = plotter.Job(jobName)`](#var-job--plotterjobjobname)
     - [`job.getName()`](#jobgetname)
     - [`job.getBuffer()`](#jobgetbuffer)
@@ -45,16 +45,30 @@
 
 ---
 
-### `var plotter = require('xy-plotter')`
-Instantiate this whole XY-plotter module.
+### `var plotter = require('xy-plotter')(opts)`
+Instantiate this whole XY-plotter module. You can override the default configuration by specifying an `opts` object as seen below.
+###### basic instantiation
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
+```
+
+###### overriding default config
+```js
+var plotter = require('xy-plotter')({
+  width: 310,       // default is 310 mm
+  height: 380,      // default is 380 mm
+  pen_positions: { 
+    up: 0,          // default is 0 degree
+    down: 30        // default is 30 degree
+  },
+  decimals: 2       // default is 2 decimals
+});
 ```
 
 ### `plotter.width`
 Return the width of the plotter's drawing area. Default is 310 mm.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 
 console.log(plotter.width); // 310
 ```
@@ -62,27 +76,43 @@ console.log(plotter.width); // 310
 ### `plotter.height`
 Return the height of the plotter's drawing area. Default is 380 mm.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 
 console.log(plotter.height); // 380
 ```
 
-### `plotter.pen_positions`
-Return an object containing the configuration of the pen holder angles (in degrees).
+### `plotter.config`
+Return an object containing the actual configuration of the plotter.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')({ decimals : 4 });
 
-console.log(plotter.pen_positions); // {up: 0, down: 90}
+console.log(plotter.config); 
+/* {
+  width: 310,
+  height: 380,
+  pen_positions: {
+    up: 0,
+    down: 90
+  },
+  decimals: 4
+} */
 ```
 
-
-### `plotter.decimals`
-Return the number of decimals kept by the plotter after rounding values. A value of `2` means that `3.141592653589793` will become `3.14`.
-
+### `plotter.defaultConfig`
+Return an object containing the default configuration of the plotter.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')({ decimals : 4 });
 
-console.log(plotter.decimals); // 2
+console.log(plotter.defaultConfig); 
+/* {
+  width: 310,
+  height: 380,
+  pen_positions: {
+    up: 0,
+    down: 30
+  },
+  decimals: 2
+} */
 ```
 
 ### `var job = plotter.Job(jobName)`
@@ -516,13 +546,13 @@ serial.sendMessage(hackyCommand);
 ### `var file = plotter.File()`
 Instantiate the `plotter.File()` module, which handles all file manipulations, such as saving/loading job or exporting images.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var file = plotter.File();
 ```
 
 ### `file.save(job, path)`
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var file = plotter.File();
 
 var job = plotter.Job('my-drawing');
@@ -531,7 +561,7 @@ file.save(job, '/path/to/the/file.json');
 
 ### `file.load(path)`
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var file = plotter.File();
 
 var job = file.load('/path/to/the/file.json');
@@ -542,7 +572,7 @@ _work in progress_
 
 Export the specified `job` as an image file. The optional `options` argument is specified in the example below.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var file = plotter.File();
 var job = plotter.Job('my-drawing');
 
@@ -559,7 +589,7 @@ file.export(job, '/path/to/the/image.png', {
 ### `var stats = plotter.Stats(job)`
 Instantiate a `stats` object for the specified `job`. The `stats` object handle all sorts of stats and infos calculation, such as the `job`'s estimated duration or the distance travelled by the pen.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var job = plotter.Job('my-drawing');
 var stats = plotter.Stats(job);
 ```
@@ -567,7 +597,7 @@ var stats = plotter.Stats(job);
 ### `stats.getDistance()`
 Return the distance travelled by the pen during the `job` specified in the `stats` object.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var job = plotter.Job('my-drawing');
 var stats = plotter.Stats(job);
 
@@ -577,7 +607,7 @@ console.log('The pen will travel ' + stats.getDistance() + 'mm during this job')
 ### `stats.getDuration()`
 Return an object which contains informations about the duration of the `job` specified in the `stats` object.
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var job = plotter.Job('my-drawing');
 var stats = plotter.Stats(job);
 
@@ -605,7 +635,7 @@ Return an object which contains the benchmark used to estimate the duration of t
 Please note that this benchmark has been made with my very own setup, and may differ on other setups.
 
 ```js
-var plotter = require('xy-plotter');
+var plotter = require('xy-plotter')();
 var job = plotter.Job('my-drawing');
 var stats = plotter.Stats(job);
 
