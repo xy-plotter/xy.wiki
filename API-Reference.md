@@ -25,6 +25,7 @@
     - [`job.polygon(points)`](#jobpolygonpoints)
     - [`job.circle(centerX, centerY, radius, sides = 100)`](#jobcirclecenterx-centery-radius-sides--100)
     - [`job.ellipse(centerX, centerY, width, height, sides = 100)`](#jobellipsecenterx-centery-width-height-sides--100)
+    - [`job.text(string, x, y, fontsize = 10)`](#jobtextstring-x-y-fontsize--10)
     - [`job.svg(file)`](#jobsvgpath)
     - [`job.addToBuffer(message)`](#jobaddtobuffermessage)
   - [`var serial = plotter.Serial(addresse, options)`](#var-serial--plotterserialport-options)
@@ -392,6 +393,15 @@ var job = plotter.Job('my-awesome-drawing');
 
 job.ellipse(10, 100, 50, 10);
 job.ellipse(100, 10, 50, 10, 8); // an ellipse with 8 sides
+```
+
+### `job.text(string, x, y, fontsize = 10)`
+Draw the given `string` at the coordinates `x, y`, `x` being the left side of the text, and `y` its baseline. An optionnal `fontsize` parameter allows you to specify the size of the text in millimeters.
+
+```js
+var job = plotter.Job('my-awesome-text');
+
+job.text('hello world !', 100, 50);
 ```
 
 ### `job.svg(path)`
