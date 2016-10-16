@@ -1,13 +1,13 @@
 ## Table Of Contents
-- [Basic usage](#)
-- [Overriding default config](#)
-- [Drawing from a SVG file](#)
-- [Exporting a job as an image](#)
-- [Saving / loading a job](#)
-- [Handling multiple jobs](#)
-- [Getting the stats of a job](#)
-- [Pausing a job](#)
-- [More](#)
+- [Basic usage](#basic-usage)
+- [Overriding default config](#overriding-default-config)
+- [Drawing from a SVG file](#drawing-from-a-svg-file)
+- [Exporting a job as an image](#exporting-a-job-as-an-image)
+- [Saving / loading a job](#saving--loading-a-job)
+- [Handling multiple jobs](#handling-multiple-jobs)
+- [Getting the stats of a job](#getting-the-stats-of-a-job)
+- [Pausing a job](#pausing-a-job)
+- [More](#more)
 
 ---
 
