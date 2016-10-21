@@ -26,7 +26,7 @@
     - [`job.circle(centerX, centerY, radius, sides = 100)`](#jobcirclecenterx-centery-radius-sides--100)
     - [`job.ellipse(centerX, centerY, width, height, sides = 100)`](#jobellipsecenterx-centery-width-height-sides--100)
     - [`job.text(string, x, y, fontsize = 10)`](#jobtextstring-x-y-fontsize--10)
-    - [`job.svg(file)`](#jobsvgpath)
+    - [`job.svg(file, transformations)`](#jobsvgpath-transformations)
     - [`job.addToBuffer(message)`](#jobaddtobuffermessage)
   - [`var serial = plotter.Serial(addresse, options)`](#var-serial--plotterserialport-options)
     - [`serial.send(job)`](#serialsendjob)
@@ -45,7 +45,6 @@
     - [`stats.getBenchmark()`](#statsgetbenchmark)
 
 ---
-
 ### `var plotter = require('xy-plotter')(opts)`
 Instantiate this whole XY-plotter module. You can override the default configuration by specifying an `opts` object as seen below.
 ###### basic instantiation
@@ -66,6 +65,7 @@ var plotter = require('xy-plotter')({
 });
 ```
 
+---
 ### `plotter.width`
 Return the width of the plotter's drawing area. Default is 310 mm.
 ```js
@@ -74,6 +74,7 @@ var plotter = require('xy-plotter')();
 console.log(plotter.width); // 310
 ```
 
+---
 ### `plotter.height`
 Return the height of the plotter's drawing area. Default is 380 mm.
 ```js
@@ -82,6 +83,7 @@ var plotter = require('xy-plotter')();
 console.log(plotter.height); // 380
 ```
 
+---
 ### `plotter.config`
 Return an object containing the actual configuration of the plotter.
 ```js
@@ -99,6 +101,7 @@ console.log(plotter.config);
 } */
 ```
 
+---
 ### `plotter.defaultConfig`
 Return an object containing the default configuration of the plotter.
 ```js
@@ -116,6 +119,7 @@ console.log(plotter.defaultConfig);
 } */
 ```
 
+---
 ### `var job = plotter.Job(jobName)`
 Instantiate a new `job` with the name `jobName`.
 
@@ -127,6 +131,7 @@ It is by design very similar to the [Processing API](https://processing.org/refe
 var job = plotter.Job('my-awesome-drawing');
 ```
 
+---
 ### `job.getName()`
 Return the name of the `job`.
 ```js
@@ -135,6 +140,7 @@ var job = plotter.Job('my-awesome-drawing');
 console.log(job.getName()); // my-awesome-drawing
 ```
 
+---
 ### `job.getBuffer()`
 Return the commands buffer of the `job`.
 ```js
@@ -144,6 +150,7 @@ var commands = job.getBUffer();
 console.log('this job has' + commands.length + 'commands !');
 ```
 
+---
 ### `job.setSpeed(speedPercent)`
 Set the speed movement of the plotter. By default the firmware implements a non-linear speed curve to avoid position shifting, but some jobs will require a more fine tuned speed. 
 
@@ -173,6 +180,7 @@ Here is a benchmark describing some real world values with different speed setti
 By comparison, the default non-linear speed varies between `10.56 mm/s` and `38 mm/s`.
 
 
+---
 ### `job.resetSpeed()`
 Reset the speed of the plotter to its default non-linear behavior.
 ```js
@@ -184,12 +192,13 @@ job.resetSpeed();
 ### ~~`job.getPosition()`~~
 *work in progress*
 
+---
 ### `job.pen_up(force_motion = false)`
 Lift up the plotter's pen by moving its servo to `plotter.pen_positions.up` degrees.
 
 If `force_motion` is set to `true`, the plotter will attempt to lift its pen even if it considers it already lift up.
 
-Note that the plotter will begin by default with its pen lift up.
+<sup>_Note: the plotter begins by default with its pen lift up._</sup>
 
 ###### basic example
 ```js
@@ -211,12 +220,13 @@ job.pen_up()
    .move(200, 200);
 ```
 
+---
 ### `job.pen_down(force_motion = false)`
 Lower down the plotter's pen by moving its servo to `plotter.pen_positions.down` degrees.
 
 If `force_motion` is set to `true`, the plotter will attempt to lower its pen even if it considers it already lowered.
 
-Note that the plotter will begin by default with its pen lift up.
+<sup>_Note: the plotter begins by default with its pen lift up._</sup>
 ```js
 var job = plotter.Job('my-awesome-drawing');
 
@@ -225,6 +235,7 @@ job.pen_down().move(0, 0);
 
 ```
 
+---
 ### `job.pen(position)`
 Set the position of the pen's servo to a specific `position` value (in degrees). Useful for pressure related drawings.
 
@@ -239,6 +250,7 @@ for (var a = 0; a < 90; a++) {
 }
 ```
 
+---
 ### `job.move(x, y)`
 Move the plotter to the `x, y` coordinates. All values are expressed in millimeters.
 ```js
@@ -247,6 +259,7 @@ var job = plotter.Job('my-awesome-drawing');
 job.move(100, 200);
 ```
 
+---
 ### `job.home()`
 Send the plotter to its `0, 0` home position, pen up.
 ```js
@@ -255,6 +268,7 @@ var job = plotter.Job('my-awesome-drawing');
 job.home();
 ```
 
+---
 ### `job.wait()`
 Insert a wait instruction in the `job` buffer. When reaching this instruction, the plotter will wait until you hit <kbd>enter</kbd> in your TTY. Useful if you want to change the pen or the papier in the middle of a job.
 
@@ -292,6 +306,7 @@ job.wait(function() {
 job.rect(55, 55, 20, 20);
 ```
 
+---
 ### `job.drawBoundaries()`
 Draw the extreme limits of the plotter's drawable area.
 ```js
@@ -300,6 +315,7 @@ var job = plotter.Job('my-awesome-drawing');
 job.drawBoundaries();
 ```
 
+---
 ### `job.point(x, y)`
 Draw a point at the specified `x, y` coordinates.
 ```js
@@ -312,6 +328,7 @@ for (var i = 0; i < 1000; i++) {
 }
 ```
 
+---
 ### `job.line(x1, y1, x2, y2)`
 Draw a line between the point `x1, y1` and the point `x2, y2`.
 ```js
@@ -320,6 +337,7 @@ var job = plotter.Job('my-awesome-drawing');
 job.line(0, 0, 50, 0);
 ```
 
+---
 ### `job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`
 Draw a triangle between the points `x1, y1`, `x2, y2` and `x3, y3`. 
 ```js
@@ -331,6 +349,7 @@ var c = {x: 100, y: 100};
 job.triangle(a.x, a.y, b.x, b.y, c.x, c.y);
 ```
 
+---
 ### `job.rect(x, y, width, height)`
 Draw a rectangle of dimensions `width`*`height` at the coordinates `x, y` from its bottom top left corner.
 ```js
@@ -339,6 +358,7 @@ var job = plotter.Job('my-awesome-drawing');
 job.rect(plotter.width / 2, plotter.height / 2, 100, 200);
 ```
 
+---
 ### `job.quad(x1, y1, x2, y2, x3, y3, x4, y4)`
 Draw a quadrilateral between the points `x1, y1`, `x2, y2`, `x3, y3` and `x4, y4`.
 ```js
@@ -356,6 +376,7 @@ for (var i = 0; i < 4; i++) {
 job.quad(points[0].x, points[0].y, points[1].x, points[1].y, points[2].x, points[2].y, points[3].x, points[3].y);
 ```
 
+---
 ### `job.polygon(points)`
 Draw a closed polygon given an array of `point`, where `point` is an object with a `x` and a `y` key.
 
@@ -374,6 +395,7 @@ for (var i = 0; i < 100; i++) {
 job.polygon(points);
 ```
 
+---
 ### `job.circle(centerX, centerY, radius, sides = 100)`
 Draw a circle of radius `radius` at the coordinates `centerX, centerY`. The optional parameter `sides` allows to control the resolution of the circle.
 ```js
@@ -386,6 +408,7 @@ job.circle(x, y, 50);
 job.circle(x, y, 50, 3); // this is in fact a triangle
 ```
 
+---
 ### `job.ellipse(centerX, centerY, width, height, sides = 100)`
 Draw an ellipse of dimensions `width`*`height` at the coordinates `centerX, centerY`. The optional parameter `sides` allows to control the resolution of the ellipse.
 ```js
@@ -395,6 +418,7 @@ job.ellipse(10, 100, 50, 10);
 job.ellipse(100, 10, 50, 10, 8); // an ellipse with 8 sides
 ```
 
+---
 ### `job.text(string, x, y, fontsize = 10)`
 Draw the given `string` at the coordinates `x, y`, `x` being the left side of the text, and `y` its baseline. An optionnal `fontsize` parameter allows you to specify the size of the text in millimeters.
 
@@ -404,16 +428,36 @@ var job = plotter.Job('my-awesome-text');
 job.text('hello world !', 100, 50);
 ```
 
-### `job.svg(path)`
-_work in progress_
+---
+### `job.svg(path, transformations)`
+Draw the given SVG file. The optional `transformations` object allows multiple manipulation of position, angle, scale and transformation origin. See the examples below for usage. 
 
-Draw the specified `.svg` file.
+<sup>_Note: the coordinates of the SVG will be interpreted as millimeters : a rectangle of `100px` by `200px` will be drawn as a rectangle of `100mm` by `200mm._</sup>
+
+###### basic example
 ```js
 var job = plotter.Job('my-awesome-drawing');
 
 job.svg('heart.svg');
 ```
 
+###### with transformations
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+job.svg('heart.svg', {
+  x: 100,       // x coordinate
+  y: 200,       // y coordinate
+  width: 200,   // custom width
+  height: 300,  // custom height
+  angle: 90,    // angle in degrees
+  origin: [0.5, 1] // origin point of the transformation
+});
+```
+
+The `transformation.origin` object defines a point of coordinates between `0` and `1`, `[0, 0]` beeing the top left corner and `[1, 1]` the bottom right one.
+
+---
 ### `job.addToBuffer(message)`
 Add the specified `message` to the `job`'s buffer. Useful if you modify the plotter's firmware.
 
@@ -424,6 +468,7 @@ var GCode = 'G28'
 job.addToBuffer(GCode);
 ```
 
+---
 ### `var serial = plotter.Serial(port, options)`
 Instantiate a `serial` object on `port`. 
 
@@ -439,6 +484,7 @@ var serial = plotter.Serial('/dev/tty.wchusbserial1410', {
 });
 ```
 
+---
 ### `serial.send(job)`
 Open the serial port specified in `var serial = plotter.Serial(port, options)`, send a `job` through it and resolve a Promise when the `job` is done.
 
@@ -484,6 +530,7 @@ serial
 ```
 
 
+---
 ### `serial.sendList([job1, job2, ...])`
 Open the serial port specified in `var serial = plotter.Serial(port, options)`, send multiples `job`s through it and resolve a Promise when all the `job`s are done.
 
@@ -505,6 +552,7 @@ serial
   });
 ```
 
+---
 ### `serial.connect()`
 Manually open the serial port specified in `var serial = plotter.Serial(port, options)`
 ```js
@@ -513,6 +561,7 @@ var serial = plotter.Serial('/dev/tty.wchusbserial1410');
 serial.connect();
 ```
 
+---
 ### `serial.disconnect()`
 Manually close the serial port specified in `var serial = plotter.Serial(port, options)`
 ```js
@@ -523,10 +572,11 @@ serial.connect();
 serial.disconnect();
 ```
 
+---
 ### `serial.connected`
 Return `true` of `false` depending on whether the serial port is open or not.
 
-Note that when connecting the plotter is going home before handshaking, so you should test if `serial.connected == true` before doing something hacky on the serial port.
+<sup>_Note: during connection, the plotter is going home before handshaking, so you should test if `serial.connected == true` before doing something hacky on the serial port._</sup>
 
 ```js
 var serial = plotter.Serial('/dev/tty.wchusbserial1410');
@@ -538,10 +588,11 @@ serial.disconnect();
 console.log(serial.connected); // false
 ```
 
+---
 ### `serial.sendMessage(message)`
 Send a custom `message` through the serial port specified in `var serial = plotter.Serial(port, options)`. Useful if you modify the plotter's firmware.
 
-Note that you'll need to have the port open in order to send the message.
+<sup>_Note: you need to have the port open in order to send the message._</sup>
 ```js
 var serial = plotter.Serial('/dev/tty.wchusbserial1410');
 
@@ -553,6 +604,7 @@ serial.sendMessage(hackyCommand);
 ```
 
 
+---
 ### `var file = plotter.File()`
 Instantiate the `plotter.File()` module, which handles all file manipulations, such as saving/loading job or exporting images.
 ```js
@@ -560,6 +612,7 @@ var plotter = require('xy-plotter')();
 var file = plotter.File();
 ```
 
+---
 ### `file.save(job, path)`
 ```js
 var plotter = require('xy-plotter')();
@@ -569,6 +622,7 @@ var job = plotter.Job('my-drawing');
 file.save(job, '/path/to/the/file.json');
 ```
 
+---
 ### `file.load(path)`
 ```js
 var plotter = require('xy-plotter')();
@@ -577,6 +631,7 @@ var file = plotter.File();
 var job = file.load('/path/to/the/file.json');
 ```
 
+---
 ### `file.export(job, path, options)`
 _work in progress_
 
@@ -596,6 +651,7 @@ file.export(job, '/path/to/the/image.png', {
 });
 ```
 
+---
 ### `var stats = plotter.Stats(job)`
 Instantiate a `stats` object for the specified `job`. The `stats` object handle all sorts of stats and infos calculation, such as the `job`'s estimated duration or the distance travelled by the pen.
 ```js
@@ -604,6 +660,7 @@ var job = plotter.Job('my-drawing');
 var stats = plotter.Stats(job);
 ```
 
+---
 ### `stats.getDistance()`
 Return the distance travelled by the pen during the `job` specified in the `stats` object.
 ```js
@@ -614,6 +671,7 @@ var stats = plotter.Stats(job);
 console.log('The pen will travel ' + stats.getDistance() + 'mm during this job');
 ```
 
+---
 ### `stats.getDuration()`
 Return an object which contains informations about the duration of the `job` specified in the `stats` object.
 ```js
@@ -638,11 +696,12 @@ console.log(stats.getDuration());
 } */
 ```
 
+---
 ### `stats.getBenchmark()`
 
 Return an object which contains the benchmark used to estimate the duration of the any `job`.
 
-Please note that this benchmark has been made with my very own setup, and may differ on other setups.
+<sup>_Note: this benchmark has been made with my very own setup, and may differ on other setups._</sup>
 
 ```js
 var plotter = require('xy-plotter')();
