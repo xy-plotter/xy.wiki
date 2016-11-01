@@ -4,6 +4,12 @@
   - [`plotter.height`](#plotterheight)
   - [`plotter.config`](#plotterconfig)
   - [`plotter.defaultConfig`](#plotterdefaultconfig)
+  - [`plotter.emitter`](#plotteremitter)
+  - [`plotter.on(eventName, listener)`](#)
+  - [`plotter.addListener(eventName, listener)`](#)
+  - [`plotter.once(eventName, listener)`](#)
+  - [`plotter.emit(eventName[, ...args])`](#)
+  - [`plotter.removeListener(eventName, listener)`](#)
   - [`var job = plotter.Job(jobName)`](#var-job--plotterjobjobname)
     - [`job.getName()`](#jobgetname)
     - [`job.getBuffer()`](#jobgetbuffer)
@@ -123,6 +129,33 @@ console.log(plotter.defaultConfig);
   decimals: 2
 } */
 ```
+
+---
+### `plotter.emitter`
+Exposes the `plotter` instance of the Node.js `EventEmitter` module. For more details on events, see [Node.js API](https://nodejs.org/api/events.html)
+
+---
+### `plotter.on(eventName, listener)`
+Shorthand for `plotter.emitter.on(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_on_eventname_listener)
+
+---
+### `plotter.addListener(eventName, listener)`
+Shorthand for `plotter.emitter.addListener(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_addlistener_eventname_listener)
+
+---
+### `plotter.once(eventName, listener)`
+Shorthand for `plotter.emitter.once(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_once_eventname_listener)
+
+---
+### `plotter.emit(eventName[, ...args])`
+Shorthand for `plotter.emitter.emit(eventName[, ...args])`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_emit_eventname_args)
+
+---
+### `plotter.removeListener(eventName, listener)`
+Shorthand for `plotter.emitter.removeListener(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_removelistener_eventname_listener)
+
+
+
 
 ---
 ### `var job = plotter.Job(jobName)`
