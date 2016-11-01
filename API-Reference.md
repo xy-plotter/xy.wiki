@@ -54,6 +54,14 @@
     - [`stats.getDistance()`](#statsgetdistance)
     - [`stats.getDuration()`](#statsgetduration)
     - [`stats.getBenchmark()`](#statsgetbenchmark)
+  - [`Event: error`](#)
+  - [`Event: connect`](#)
+  - [`Event: disconnect`](#)
+  - [`Event: pause`](#)
+  - [`Event: resume`](#)
+  - [`Event: job-start`](#)
+  - [`Event: job-progress`](#)
+  - [`Event: job-done`](#)
 
 ---
 ### `var plotter = require('xy-plotter')(opts)`
@@ -861,4 +869,101 @@ console.log(stats.getBenchmark());
     lerp: function(x) { return 58.2018 - x; }
   }
 } */
+```
+
+---
+### `Event: error`
+The `error` event's callback is called when an error occurs.
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('error', function(err) {
+  console.log('an error occured', err);
+});
+```
+
+---
+### `Event: connect`
+The `connect` event's callback is called when the serial communication is established.
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('connect', function() {
+  console.log('connected !');
+});
+```
+
+---
+### `Event: disconnect`
+The `connect` event's callback is called when the serial communication is closed.
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('disconnect', function() {
+  console.log('disconnected.');
+});
+```
+
+---
+### `Event: pause`
+The `pause` event's callback is called when the current serial communication is paused, either by [`serial.pause()`](#serialpause) or by [`job.wait()`](#jobwait).
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('pause', function() {
+  console.log('paused.');
+});
+```
+
+---
+### `Event: resume`
+The `resume` event's callback is called when the current paused serial communication is resumed, either by [`serial.resume()`](#serialresume) or by resolving [`job.wait()`](#jobwait).
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('resume', function() {
+  console.log('resumed.');
+});
+```
+
+---
+### `Event: job-start`
+The `job-start` event's callback is called when a `job` starts.
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('job-start', function(data) {
+  console.log(data.job); // the job object
+});
+```
+
+---
+### `Event: job-progress`
+The `job-progress` event's callback is called when a new command is sent to the plotter in the context of a `job`.
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('job-progress', function(data) {
+  console.log(data.job); // the job object
+  console.log(data.cmd); // the command sent to the plotter
+});
+```
+
+---
+### `Event: job-done`
+The `job-done` event's callback is called when a `job` is done.
+
+```js
+var plotter = require('xy-plotter');
+
+plotter.on('job-done', function(data) {
+  console.log(data.job); // the job object
+});
 ```
