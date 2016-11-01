@@ -34,6 +34,9 @@
     - [`serial.connect()`](#serialconnect)
     - [`serial.disconnect()`](#serialdisconnect)
     - [`serial.connected`](#serialconnected)
+    - [`serial.pause()`](#serialpause)
+    - [`serial.resume()`](#serialresume)
+    - [`serial.paused`](#serialpaused)
     - [`serial.sendMessage(message)`](#serialsendmessagemessage)
   - [`var file = plotter.File()`](#var-file--plotterfile)
     - [`file.save(job, path)`](#filesavejob-path)
@@ -586,6 +589,52 @@ console.log(serial.connected); // true
 
 serial.disconnect();
 console.log(serial.connected); // false
+```
+
+---
+### `serial.pause()`
+Pause the current serial communication. For pausing the serial in the context of job buffer, see [`job.wait()`](#jobwait).
+
+```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+var job = plotter.Job('job');
+serial.send(job);
+
+// pause the job after 5 seconds
+setTimeout(function() {
+  serial.pause();
+}, 5000);
+```
+
+---
+### `serial.resume()`
+Resume the current paused serial communication.
+
+```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+var job = plotter.Job('job');
+
+// begin the job in a paused state
+serial.pause().send(job);
+
+// resume the job when a certain event is fired
+someObject.on('someEvent', function() {
+  serial.resume();
+});
+```
+
+---
+### `serial.paused`
+Return `true` of `false` depending on whether the current serial communication is paused or not.
+
+```js
+var serial = plotter.Serial('/dev/tty.wchusbserial1410');
+
+serial.pause();
+console.log(serial.paused); // true 
+
+serial.resume();
+console.log(serial.paused); // false
 ```
 
 ---
