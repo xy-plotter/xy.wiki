@@ -953,6 +953,9 @@ var plotter = require('xy-plotter');
 plotter.on('job-progress', function(data) {
   console.log(data.job); // the job object
   console.log(data.cmd); // the command sent to the plotter
+  console.log(data.progress.total); // the total length of commands in the buffer
+  console.log(data.progress.elapsed); // the length of commands already sent
+  console.log(data.progress.remaining); // the lenght of remaining commands to send
 });
 ```
 
