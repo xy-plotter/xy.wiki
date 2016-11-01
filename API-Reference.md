@@ -28,7 +28,7 @@
     - [`job.text(string, x, y, fontsize = 10)`](#jobtextstring-x-y-fontsize--10)
     - [`job.svg(file, transformations)`](#jobsvgpath-transformations)
     - [`job.addToBuffer(message)`](#jobaddtobuffermessage)
-  - [`var serial = plotter.Serial(addresse, options)`](#var-serial--plotterserialport-options)
+  - [`var serial = plotter.Serial(port, options)`](#var-serial--plotterserialport-options)
     - [`serial.send(job)`](#serialsendjob)
     - [`serial.sendList([job1, job2, ...])`](#serialsendlistjob1-job2-)
     - [`serial.connect()`](#serialconnect)
@@ -38,6 +38,8 @@
     - [`serial.resume()`](#serialresume)
     - [`serial.paused`](#serialpaused)
     - [`serial.sendMessage(message)`](#serialsendmessagemessage)
+  - [`var server = plotter.Server(address, options)`](#)
+    - [`server.queue(job, callback)`](#)
   - [`var file = plotter.File()`](#var-file--plotterfile)
     - [`file.save(job, path)`](#filesavejob-path)
     - [`file.load(path)`](#fileloadpath)
@@ -651,6 +653,35 @@ if (!serial.connected) {
 }
 serial.sendMessage(hackyCommand);
 ```
+
+---
+### `var server = plotter.Server(address, options)`
+Instantiate a `server` object and open a websocket communication on the specified `address`. The default port is `8080`, and can be overridden by setting `options.port`.
+
+<sup>For more details on setting up the corresponding server, see [arnaudjuracek/xy-server](https://github.com/arnaudjuracek/xy-server).</sup>
+
+```js
+var server = plotter.Server('xy-server.local', {
+  port: 8888  // the default port is 8080
+});
+```
+
+---
+### `server.queue(job, callback)`
+Send the specified `job` to the `server`'s queue. The optional `callback` is executed after the `job` has ben sent, and accept a `success` arguement which is either `true` or `false`.
+
+<sup>For more details on setting up the corresponding server, see [arnaudjuracek/xy-server](https://github.com/arnaudjuracek/xy-server).</sup>
+
+```js
+var server = plotter.Server('xy-server.local');
+var job = plotter.Job('job');
+
+server.queue(job, (success) => {
+  if (success) console.log('job successfully queued !');
+  else console.log('something went wrong...')
+});
+```
+
 
 
 ---
