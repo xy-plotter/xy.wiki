@@ -54,14 +54,14 @@
     - [`stats.getDistance()`](#statsgetdistance)
     - [`stats.getDuration()`](#statsgetduration)
     - [`stats.getBenchmark()`](#statsgetbenchmark)
-  - [`Event: error`](#)
-  - [`Event: connect`](#)
-  - [`Event: disconnect`](#)
-  - [`Event: pause`](#)
-  - [`Event: resume`](#)
-  - [`Event: job-start`](#)
-  - [`Event: job-progress`](#)
-  - [`Event: job-done`](#)
+  - [`Event: error`](#event-error)
+  - [`Event: connect`](#event-connect)
+  - [`Event: disconnect`](#event-disconnect)
+  - [`Event: pause`](#event-pause)
+  - [`Event: resume`](#event-resume)
+  - [`Event: job-start`](#event-job-start)
+  - [`Event: job-progress`](#event-job-progress)
+  - [`Event: job-done`](#event-job-done)
 
 ---
 ### `var plotter = require('xy-plotter')(opts)`
