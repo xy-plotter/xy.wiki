@@ -238,11 +238,7 @@ job.setSpeed(1);   // blazing fast, and quite dangerous
 ```
 Here is a benchmark describing some real world values with different speed settings :
 
-| `
-[⬆ back to top](#table-of-contents)
-speedPer
-[⬆ back to top](#table-of-contents)
-cent` | real world speed |
+| `speedPercent` | real world speed |
 | :---: | :---: |
 |  0.1 | 10.86 mm/s |
 |  0.2 | 11.88 mm/s |
