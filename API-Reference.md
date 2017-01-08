@@ -253,6 +253,10 @@ Here is a benchmark describing some real world values with different speed setti
 
 By comparison, the default non-linear speed varies between `10.56 mm/s` and `38 mm/s`.
 
+I encountered during some heavy tests big position shifting when using the default non-linear speed. Setting a linear speed solved the problem. 
+
+Also note that the stepper motors tend to make less noise with a small linear speed.
+
 
 [⬆ back to top](#table-of-contents)
 
