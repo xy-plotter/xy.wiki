@@ -15,6 +15,7 @@
     - [`job.getBuffer()`](#jobgetbuffer)
     - [`job.setSpeed(speedPercent)`](#jobsetspeedspeedpercent)
     - [`job.resetSpeed()`](#jobresetspeed)
+    - [`job.optimize(options)`](#joboptimizeoptions)
     - ~~[`job.getPosition()`](#jobgetposition)~~
     - [`job.pen_up(force_motion = false)`](#jobpen_upforce_motion--false)
     - [`job.pen_down(force_motion = false)`](#jobpen_downforce_motion--false)
@@ -257,7 +258,6 @@ I encountered during some heavy tests big position shifting when using the defau
 
 Also note that the stepper motors tend to make less noise with a small linear speed.
 
-
 [⬆ back to top](#table-of-contents)
 
 ---
@@ -269,6 +269,38 @@ var job = plotter.Job('my-awesome-drawing');
 job.resetSpeed();
 ```
 
+[⬆ back to top](#table-of-contents)
+
+---
+### `job.optimize(options)`
+Try to optimize `job` commands buffer to reduce the time of drawing and improve the overall quality of it. 
+
+Default options will spatially sort the lines and remove all single points of a job. 
+
+Note that this method is to be called once the `job.buffer` is ready, so just before `job`'s execution (_ie_ via [`plotter.Serial`](#var-serial--plotterserialport-options) or [`plotter.Server`](#var-server--plotterserveraddress-options)).
+
+###### optimization with default options
+```js
+var job = plotter.Job('my-awesome-drawing');
+
+// job commands 
+// ...
+
+job.optimize({
+    sort: true,               // spatial sort buffer
+    points: true,             // remove points
+    startingPosition: [0, 0], // starting position for the spatial sort lookup
+    skip: ['S1', 'T']         // exclude custom commands from optimization
+});
+
+// ...
+// job execution
+
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
 ### ~~`job.getPosition()`~~
 *work in progress*
 
