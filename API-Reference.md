@@ -35,6 +35,25 @@
     - [`job.text(string, x, y, fontsize = 10)`](#jobtextstring-x-y-fontsize--10)
     - [`job.svg(file, transformations)`](#jobsvgpath-transformations)
     - [`job.addToBuffer(message)`](#jobaddtobuffermessage)
+  - [`var turtle = plotter.Turtle(turtleName, options)`](#var-turtle--plotterturtleturtlename-options)
+    - [`turtle.getName()`](#turtlegetname)
+    - [`turtle.getBuffer()`](#turtlegetbuffer)
+    - [`turtle.position`](#turtleposition)
+    - [`turtle.x`](#turtlex)
+    - [`turtle.y`](#turtley)
+    - [`turtle.angle`](#turtleangle)
+    - [`turtle.home()`](#turtlehome)
+    - [`turtle.up()`](#turtleup)
+    - [`turtle.down()`](#turtledown)
+    - [`turtle.forward(distance)`](#turtleforwarddistance)
+    - [`turtle.backward(distance)`](#turtlebackwarddistance)
+    - [`turtle.back(distance)`](#turtlebackdistance)
+    - [`turtle.left(alpha)`](#turtleleftalpha)
+    - [`turtle.right(alpha)`](#turtlerightalpha)
+    - [`turtle.setXY(x, y)`](#turtlesetxyx-y)
+    - [`turtle.repeat(n, callback)`](#turtlerepeatn-callback)
+    - [`turtle.to(procedureName, procedure)`](#turtletoprocedurename-procedure)
+    - [`turtle.forget(procedureName)`](#turtleforgetprocedurename)
   - [`var serial = plotter.Serial(port, options)`](#var-serial--plotterserialport-options)
     - [`serial.send(job)`](#serialsendjob)
     - [`serial.sendList([job1, job2, ...])`](#serialsendlistjob1-job2-)
@@ -219,7 +238,7 @@ Return the commands buffer of the `job`.
 ```js
 var job = plotter.Job('my-awesome-drawing');
 
-var commands = job.getBUffer();
+var commands = job.getBuffer();
 console.log('this job has' + commands.length + 'commands !');
 ```
 
@@ -619,6 +638,309 @@ job.addToBuffer(GCode);
 [⬆ back to top](#table-of-contents)
 
 ---
+
+### `var turtle = plotter.Turtle(turtleName, options)`
+Instantiate a new `turtle` with the name `turtleName`.
+
+This whole module is an alternative to the `job` drawing API, using the famous Logo [Turtle Graphics](https://en.wikipedia.org/wiki/Turtle_graphics) API.
+
+You can learn more about the Turtle syntax and logic on this [excellent website](http://fmslogo.sourceforge.net/workshop/).
+
+**Note that this module is basically a layer on top of the `job` module and exposes the same `buffer` API, meaning that where modules like `Serial` or `Server` accept a `job` as a parameter, `turtle` can also be passed.**
+
+Also note that all `turtle` methods (except _getters_) can be chained, allowing a syntax close to the original Logo API.
+
+###### instanciation with the default options
+```js
+var turtle = plotter.Turtle('my-turtle', {
+  x: plotter.width / 2,  // starting x position on the plotter
+  y: plotter.height / 2, // starting y position on the plotter
+  angle: 0,              // starting angle in degrees
+});
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.getName()`
+Return the name of the `turtle`.
+
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+console.log(turtle.getName()); // my-turtle
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.getBuffer()`
+Return the commands buffer of the `turtle`.
+
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+var commands = turtle.getBuffer();
+console.log('this turtle has' + commands.length + 'commands !');
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.position`
+Get the current position of the `turtle` as a `{x, y}` coordinates object. This coordinates are absolute.
+
+Note that this only return the current position during buffer building, not buffer execution, meaning that this is not designed to be used during the actual plotting.
+
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+// ...
+console.log(turtle.position); // [0, 0]
+turtle.forward(10);
+console.log(turtle.position); // [10, 0]
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.x`
+Get the current `x` coordinate of the `turtle`. This is a shorthand for `turtle.position.x`
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.y`
+Get the current `y` coordinate of the `turtle`. This is a shorthand for `turtle.position.y`
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.angle`
+Get the current angle of the `turtle` in degrees. Works like `turtle.position`.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.home()`
+Reset the `turtle` angle and position, leaving it as instanciated.
+
+Note that this command calls `turtle.up()` before moving it.
+
+```js
+var turtle = plotter.Turtle('my-turtle', {
+  x: 0,
+  y: 0,
+  angle: 90,
+}); // turtle is at [0, 0] with an angle of 90 degrees
+
+// ...
+// lots of moves
+// ...
+
+turtle.home(); // turtle is now back at [0, 0] with an angle of 90 degrees
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.up()`
+Lift up the pen, as described in [`job.pen_up()`](#jobpen_upforce_motion--false).
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.up()
+      .forward(10); // no drawing here
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.down()`
+Lower down the pen, as described in [`job.pen_down()`](#jobpen_downforce_motion--false).
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.up()
+      .forward(10)  // no drawing here...
+      .down()
+      .forward(10); // ...but not here
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.forward(distance)`
+Make the `turtle` move forward `distance` millimeters.
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.forward(100);
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.backward(distance)`
+Make the `turtle` move backward `distance` millimeters.
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.backward(100);
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.back(distance)`
+Shorthand for `turtle.backward(distance)`.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.left(alpha)`
+Make the `turtle` rotate left to `alpha` degrees. This rotation is relative to the precedent angle.
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.left(90);
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.right(alpha)`
+Make the `turtle` rotate right to `alpha` degrees. This rotation is relative to the precedent angle.
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.right(90);
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.setXY(x, y)`
+Move the `turtle` to the specified `[x, y]` position. The coordinates are in a cartesian system relative to the `turtle` original position (defined at its instanciation), with the X axis going right and the Y axis going up, the point `[0, 0]` being the original position.
+
+Note that this will conserve the `turtle`'s angle, meaning that if `turtle.angle === 90` before `turtle.setXY()` is called, the angle will still be `90` degrees after the call, no matter where the target position is.
+
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.up()
+      .setXY(0, 0); // move the turtle at its original position
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.repeat(n, callback)`
+Repeat the given `callback` `n` times. This is mainly designed to keep consistency with the original Turtle Graphics API, and could easily be replaced by a basic `for` loop.
+
+###### basic example
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+// draw a square of 100mm length by calling 4 times [forward(100), right(90)]
+turtle.repeat(4, turtle => {
+  turtle.forward(100).right(90);
+});
+```
+
+###### keeping count of iterations using `repcount`
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+turtle.repeat(100, (turtle, repcount) => {
+  turtle.forward(repcount).right(60);
+});
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.to(procedureName, procedure)`
+Store a `procedure` in the `turtle` API, allowing later reference by calling `turtle.procedureName()`. This allows parameters to be passed, see examples below.
+
+`procedureName` need to be a valid function name, and `procedure` a valid callable function, otherwise `turtle.to()` will throw an error.
+
+Note that if a procedure with the same name has already been stored, it will be overwritten by the new one.
+
+###### basic example
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+// learn to the turtle how to draw a square of length 20
+turtle.to('square', turtle => {
+  turtle.repeat(4, turtle => {
+    turtle
+      .forward(20)
+      .right(90);
+  });
+});
+
+turtle.square(); // draw a square of length 20
+```
+
+###### passing custom parameters
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+// learn to the turtle how to draw a square of variable length
+turtle.to('square', (turtle, sideLength) => {
+  turtle.repeat(4, turtle => {
+    turtle
+      .forward(sideLength)
+      .right(90);
+  });
+});
+
+turtle.square(20);  // draw a square of length 20
+turtle.square(100); // draw a square of length 100
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+### `turtle.forget(procedureName)`
+Delete a reference to a previously stored procedure.
+
+```js
+var turtle = plotter.Turtle('my-turtle');
+
+// store the 'square' procedure
+turtle.to('square', turtle => {
+  turtle.repeat(4, turtle => { turtle.forward(20).right(90); });
+});
+
+turtle.square(); // ok
+
+turtle.forget('square');
+turtle.square(); // throw "TypeError: turtle.square is not a function"
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
 ### `var serial = plotter.Serial(port, options)`
 Instantiate a `serial` object on `port`. 
 
@@ -627,10 +949,10 @@ If `options.verbose` and `options.progressBar` are both set to `true`, the progr
 When setting `options.disonnectOnJobEnd` to `false`, you will need to call `serial.disconnect()` at the end of the job.
 ```js
 var serial = plotter.Serial('/dev/tty.wchusbserial1410', {
-    baudRate: 115200,           // baudrate of the plotter's firmware
-    verbose: false,             // output running commands in the TTY
-    progressBar: true,          // output job progress in the TTY
-    disconnectOnJobEnd: true,   // auto close the serial port at the end of a job
+  baudRate: 115200,           // baudrate of the plotter's firmware
+  verbose: false,             // output running commands in the TTY
+  progressBar: true,          // output job progress in the TTY
+  disconnectOnJobEnd: true,   // auto close the serial port at the end of a job
 });
 ```
 

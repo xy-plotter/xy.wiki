@@ -3,6 +3,7 @@
 - **[API Reference](/arnaudjuracek/xy/wiki/API-Reference)**
   - [`plotter`](/arnaudjuracek/xy/wiki/API-Reference#var-plotter--requirexy-plotteropts)
   - [`job`](/arnaudjuracek/xy/wiki/API-Reference#var-job--plotterjobjobname)
+  - [`turtle`](/arnaudjuracek/xy/wiki/API-Reference#var-turtle--plotterturtleturtlename-options)
   - [`serial`](/arnaudjuracek/xy/wiki/API-Reference#var-serial--plotterserialport-options)
   - [`server`](/arnaudjuracek/xy/wiki/API-Reference#var-server--plotterserveraddress-options)
   - [`file`](/arnaudjuracek/xy/wiki/API-Reference#var-file--plotterfile)
