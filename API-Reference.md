@@ -1210,21 +1210,24 @@ var job = file.load('/path/to/the/file.json');
 
 ---
 ### `file.export(job, path, options)`
-_work in progress_
+Export the specified `job` as an image file.
 
-Export the specified `job` as an image file. The optional `options` argument is specified in the example below.
+Format is chosen by specifying the file extension, and can be `.png`, `.svg`, `.jpg` or `.jpeg`.
+
+###### png export with default options
 ```js
 var plotter = require('xy-plotter')();
 var file = plotter.File();
 var job = plotter.Job('my-drawing');
 
 file.export(job, '/path/to/the/image.png', {
-  width: plotter.width,   //  width of the image in px
-  height: plotter.height, //  height of the image in px
-  scale: 4,               //  resize factor of the image
-  stroke: '#000',         //  color of the real-world pen
-  background: '#FFF',     //  color of the real-world paper
-  strokeWeight: 1,        //  weight of the real-world pen in px
+  width: plotter.width * 4,   // width of the image in px
+  height: plotter.height * 4, // height of the image in px
+  stroke: '#000',             // stroke color
+  background: '#FFF',         // background color
+  strokeWeight: 1,            // line and point width
+  quality: 75,                // JPEG quality
+  progressive: false          // true to enable JPEG progressive compression
 });
 ```
 
