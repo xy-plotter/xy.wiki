@@ -855,7 +855,7 @@ Instantiate a `serial` object on `port`.
 
 If `options.verbose` and `options.progressBar` are both set to `true`, the progress bar will show the current command running on the plotter.
 
-When setting `options.disonnectOnJobEnd` to `false`, you will need to call `serial.disconnect()` at the end of the job.
+When setting `options.disconnectOnJobEnd` to `false`, you will need to call `serial.disconnect()` at the end of the job.
 ```js
 const serial = plotter.Serial('/dev/tty.wchusbserial1410', {
   baudRate: 115200,           // baudrate of the plotter's firmware
@@ -871,7 +871,7 @@ const serial = plotter.Serial('/dev/tty.wchusbserial1410', {
 ### `serial.send(job)`
 Open the serial port specified in `const serial = plotter.Serial(port, options)`, send a `job` through it and resolve a Promise when the `job` is done.
 
-If `serial.options.disonnectOnJobEnd` is set to `true`, the serial port is automatically closed when the `job` is done.
+If `serial.options.disconnectOnJobEnd` is set to `true`, the serial port is automatically closed when the `job` is done.
 
 ###### basic chaining
 ```js
