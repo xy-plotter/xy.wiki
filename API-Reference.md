@@ -327,7 +327,7 @@ job.home();
 
 ---
 ### `job.wait()`
-Insert a wait instruction in the `job` buffer. When reaching this instruction, the plotter will wait until you hit <kbd>enter</kbd> in your TTY. Useful if you want to change the pen or the papier in the middle of a job.
+Insert a wait instruction in the `job` buffer. When reaching this instruction, the [`plotter.Serial()`](#var-serial--plotterserialport-options) will wait until you hit <kbd>enter</kbd> in your TTY. Useful if you want to change the pen or the paper in the middle of a job.
 
 You can override the default waiting behavior by specifying a function returning a [Promise object](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise).
 ###### basic example
