@@ -1,4 +1,4 @@
-# API Index
+# API Reference
 - [`Plotter()`](/arnaudjuracek/xy/wiki/API-reference#var-plotter--requirexy-plotteropts)
 - [`plotter.width`](/arnaudjuracek/xy/wiki/API-reference#plotterwidth)
 - [`plotter.height`](/arnaudjuracek/xy/wiki/API-reference#plotterheight)
@@ -82,3 +82,14 @@
 - [`Event: job-start`](/arnaudjuracek/xy/wiki/API-reference#event-job-start)
 - [`Event: job-progress`](/arnaudjuracek/xy/wiki/API-reference#event-job-progress)
 - [`Event: job-done`](/arnaudjuracek/xy/wiki/API-reference#event-job-done)
+
+# Examples
+- [Basic usage](/arnaudjuracek/xy/wiki/Examples#basic-usage)
+- [Overriding default config](/arnaudjuracek/xy/wiki/Examples#overriding-default-config)
+- [Drawing from a SVG file](/arnaudjuracek/xy/wiki/Examples#drawing-from-a-svg-file)
+- [Exporting a job as an image](/arnaudjuracek/xy/wiki/Examples#exporting-a-job-as-an-image)
+- [Saving / loading a job](/arnaudjuracek/xy/wiki/Examples#saving--loading-a-job)
+- [Handling multiple jobs](/arnaudjuracek/xy/wiki/Examples#handling-multiple-jobs)
+- [Getting the stats of a job](/arnaudjuracek/xy/wiki/Examples#getting-the-stats-of-a-job)
+- [Pausing a job](/arnaudjuracek/xy/wiki/Examples#pausing-a-job)
+- [More](/arnaudjuracek/xy/wiki/Examples#more)
