@@ -1,5 +1,5 @@
 # API Index
-- [`plotter`](/arnaudjuracek/xy/wiki/API-reference#var-plotter--requirexy-plotteropts)
+- [`Plotter()`](/arnaudjuracek/xy/wiki/API-reference#var-plotter--requirexy-plotteropts)
 - [`plotter.width`](/arnaudjuracek/xy/wiki/API-reference#plotterwidth)
 - [`plotter.height`](/arnaudjuracek/xy/wiki/API-reference#plotterheight)
 - [`plotter.config`](/arnaudjuracek/xy/wiki/API-reference#plotterconfig)
