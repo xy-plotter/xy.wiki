@@ -603,6 +603,8 @@ console.log('this turtle has' + commands.length + 'commands !')
 ---
 
 ### `turtle.position`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Get the current position of the `turtle` as a `{x, y}` coordinates object. This coordinates are absolute.
 
 Note that this only return the current position during buffer building, not buffer execution, meaning that this is not designed to be used during the actual plotting.
@@ -621,6 +623,8 @@ console.log(turtle.position) // [10, 0]
 ---
 
 ### `turtle.x`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Get the current `x` coordinate of the `turtle`. This is a shorthand for `turtle.position.x`
 
 [⬆ back to top](#)
@@ -628,6 +632,8 @@ Get the current `x` coordinate of the `turtle`. This is a shorthand for `turtle.
 ---
 
 ### `turtle.y`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Get the current `y` coordinate of the `turtle`. This is a shorthand for `turtle.position.y`
 
 [⬆ back to top](#)
@@ -635,6 +641,8 @@ Get the current `y` coordinate of the `turtle`. This is a shorthand for `turtle.
 ---
 
 ### `turtle.angle`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Get the current angle of the `turtle` in degrees. Works like `turtle.position`.
 
 [⬆ back to top](#)
