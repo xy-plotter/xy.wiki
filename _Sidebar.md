@@ -1,11 +1,11 @@
 # API Reference
-+ [`Plotter()`](/arnaudjuracek/xy/wiki/API-reference#var-plotter--requirexy-plotteropts)
-+ [`plotter.width`](/arnaudjuracek/xy/wiki/API-reference#plotterwidth)
-+ [`plotter.height`](/arnaudjuracek/xy/wiki/API-reference#plotterheight)
-+ [`plotter.config`](/arnaudjuracek/xy/wiki/API-reference#plotterconfig)
-+ [`plotter.defaultConfig`](/arnaudjuracek/xy/wiki/API-reference#plotterdefaultconfig)
-+ [EventEmitter](/arnaudjuracek/xy/wiki/API-reference#eventemitter)
-+ [`plotter.Job()`](/arnaudjuracek/xy/wiki/API-reference#var-job--plotterjobjobname)
++ **[`Plotter()`](/arnaudjuracek/xy/wiki/API-reference#var-plotter--requirexy-plotteropts)**
+  - [`plotter.width`](/arnaudjuracek/xy/wiki/API-reference#plotterwidth)
+  - [`plotter.height`](/arnaudjuracek/xy/wiki/API-reference#plotterheight)
+  - [`plotter.config`](/arnaudjuracek/xy/wiki/API-reference#plotterconfig)
+  - [`plotter.defaultConfig`](/arnaudjuracek/xy/wiki/API-reference#plotterdefaultconfig)
++ **[EventEmitter](/arnaudjuracek/xy/wiki/API-reference#eventemitter)**
++ **[`plotter.Job()`](/arnaudjuracek/xy/wiki/API-reference#var-job--plotterjobjobname)**
   - [`job.name`](/arnaudjuracek/xy/wiki/API-reference#jobname)
   - [`job.buffer()`](/arnaudjuracek/xy/wiki/API-reference#jobbuffer)
   - [`job.setSpeed()`](/arnaudjuracek/xy/wiki/API-reference#jobsetspeedspeedpercent)
@@ -31,7 +31,7 @@
   - [`job.svg()`](/arnaudjuracek/xy/wiki/API-reference#jobsvgpath-transformations)
   - [`job.addToBuffer()`](/arnaudjuracek/xy/wiki/API-reference#jobaddtobuffercmd)
   - [`Event: 'data'`](/arnaudjuracek/xy/wiki/API-reference##event-data)
-+ [`plotter.Turtle()`](/arnaudjuracek/xy/wiki/API-reference#var-turtle--plotterturtleturtlename-options)
++ **[`plotter.Turtle()`](/arnaudjuracek/xy/wiki/API-reference#var-turtle--plotterturtleturtlename-options)**
   - [`turtle.name`](/arnaudjuracek/xy/wiki/API-reference#turtlename)
   - [`turtle.buffer`](/arnaudjuracek/xy/wiki/API-reference#turtlebuffer)
   - [`turtle.position`](/arnaudjuracek/xy/wiki/API-reference#turtleposition)
@@ -51,7 +51,7 @@
   - [`turtle.to()`](/arnaudjuracek/xy/wiki/API-reference#turtletoprocedurename-procedure)
   - [`turtle.forget()`](/arnaudjuracek/xy/wiki/API-reference#turtleforgetprocedurename)
   - [`Event: 'data'`](/arnaudjuracek/xy/wiki/API-reference#event-data-1)
-+ [`plotter.Serial()`](/arnaudjuracek/xy/wiki/API-reference#var-serial--plotterserialport-options)
++ **[`plotter.Serial()`](/arnaudjuracek/xy/wiki/API-reference#var-serial--plotterserialport-options)**
   - [`serial.connected`](/arnaudjuracek/xy/wiki/API-reference#serialconnected)
   - [`serial.paused`](/arnaudjuracek/xy/wiki/API-reference#serialpaused)
   - [`serial.send()`](/arnaudjuracek/xy/wiki/API-reference#serialsendjob-streamed--false)
@@ -70,15 +70,15 @@
   - [`Event: 'job-start'`](/arnaudjuracek/xy/wiki/API-reference#event-job-start)
   - [`Event: 'job-progress'`](/arnaudjuracek/xy/wiki/API-reference#event-job-progress)
   - [`Event: 'job-end'`](/arnaudjuracek/xy/wiki/API-reference#event-end)
-+ [`plotter.Server()`](/arnaudjuracek/xy/wiki/API-reference#var-server--plotterserveraddress-options)
++ **[`plotter.Server()`](/arnaudjuracek/xy/wiki/API-reference#var-server--plotterserveraddress-options)**
   - [`server.queue()`](/arnaudjuracek/xy/wiki/API-reference#serverqueuejob-callback)
   - [`Event: ''`](/arnaudjuracek/xy/wiki/API-reference#)
-+ [`plotter.File()`](/arnaudjuracek/xy/wiki/API-reference#var-file--plotterfile)
++ **[`plotter.File()`](/arnaudjuracek/xy/wiki/API-reference#var-file--plotterfile)**
   - [`file.save()`](/arnaudjuracek/xy/wiki/API-reference#filesavejob-path)
   - [`file.load()`](/arnaudjuracek/xy/wiki/API-reference#fileloadpath)
   - [`file.export()`](/arnaudjuracek/xy/wiki/API-reference#fileexportjob-path-options)
   - [`Event: ''`](/arnaudjuracek/xy/wiki/API-reference#)
-+ [`plotter.Stats()`](/arnaudjuracek/xy/wiki/API-reference#var-stats--plotterstatsjob)
++ **[`plotter.Stats()`](/arnaudjuracek/xy/wiki/API-reference#var-stats--plotterstatsjob)**
   - [`stats.getDistance()`](/arnaudjuracek/xy/wiki/API-reference#statsgetdistance)
   - [`stats.getDuration()`](/arnaudjuracek/xy/wiki/API-reference#statsgetduration)
   - [`stats.getBenchmark()`](/arnaudjuracek/xy/wiki/API-reference#statsgetbenchmark)
