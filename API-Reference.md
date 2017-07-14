@@ -18,7 +18,7 @@ const plotter = require('xy-plotter')({
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `plotter.width`
@@ -31,7 +31,7 @@ const plotter = require('xy-plotter')()
 console.log(plotter.width) // 310
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `plotter.height`
@@ -44,7 +44,7 @@ const plotter = require('xy-plotter')()
 console.log(plotter.height) // 380
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `plotter.config`
@@ -66,7 +66,7 @@ console.log(plotter.config)
 } */
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `plotter.defaultConfig`
@@ -88,14 +88,14 @@ console.log(plotter.defaultConfig)
 } */
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### EventEmitter
 
 Each `plotter` submodule (`plotter.Job`, `plotter.Turtle`, `plotter.Serial`, etc) exposes a [Tiny-Emitter](https://github.com/scottcorgan/tiny-emitter) instance, and can be used to subscribe/unsubscribe from events emitted by this submodule, or emit custom events.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `var job = plotter.Job(jobName)`
@@ -109,7 +109,7 @@ It is by design very similar to the [Processing API](https://processing.org/refe
 const job = plotter.Job('my-awesome-drawing')
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.getName()`
@@ -120,7 +120,7 @@ const job = plotter.Job('my-awesome-drawing')
 console.log(job.getName()) // my-awesome-drawing
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.getBuffer()`
@@ -132,7 +132,7 @@ let commands = job.getBuffer()
 console.log('this job has' + commands.length + 'commands !')
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.setSpeed(speedPercent)`
@@ -167,7 +167,7 @@ I encountered during some heavy tests big position shifting when using the defau
 
 Also note that the stepper motors tend to make less noise with a small linear speed.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.resetSpeed()`
@@ -178,7 +178,7 @@ const job = plotter.Job('my-awesome-drawing')
 job.resetSpeed()
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.optimize(options)`
@@ -207,12 +207,12 @@ job.optimize({
 
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### ~~`job.getPosition()`~~
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.pen_up(force_motion = false)`
@@ -242,7 +242,7 @@ job.pen_up()
    .move(200, 200)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.pen_down(force_motion = false)`
@@ -259,7 +259,7 @@ job.pen_down().move(0, 0)
 
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.pen(position)`
@@ -275,7 +275,7 @@ for (let a = 0, x = 0, y = 0; a < 90; a++) {
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.move(x, y)`
@@ -286,7 +286,7 @@ const job = plotter.Job('my-awesome-drawing')
 job.move(100, 200)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.home()`
@@ -297,7 +297,7 @@ const job = plotter.Job('my-awesome-drawing')
 job.home()
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.wait()`
@@ -337,7 +337,7 @@ job.wait(() => {
 job.rect(55, 55, 20, 20)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.drawBoundaries()`
@@ -348,7 +348,7 @@ const job = plotter.Job('my-awesome-drawing')
 job.drawBoundaries()
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.point(x, y)`
@@ -363,7 +363,7 @@ for (let i = 0; i < 1000; i++) {
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.line(x1, y1, x2, y2)`
@@ -374,7 +374,7 @@ const job = plotter.Job('my-awesome-drawing')
 job.line(0, 0, 50, 0)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.triangle(x1, y1, x2, y2, x3, y3, x4, y4)`
@@ -388,7 +388,7 @@ let c = {x: 100, y: 100}
 job.triangle(a.x, a.y, b.x, b.y, c.x, c.y)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.rect(x, y, width, height)`
@@ -399,7 +399,7 @@ const job = plotter.Job('my-awesome-drawing');
 job.rect(plotter.width / 2, plotter.height / 2, 100, 200)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.quad(x1, y1, x2, y2, x3, y3, x4, y4)`
@@ -419,7 +419,7 @@ for (let i = 0; i < 4; i++) {
 job.quad(points[0].x, points[0].y, points[1].x, points[1].y, points[2].x, points[2].y, points[3].x, points[3].y)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.polygon(points)`
@@ -440,7 +440,7 @@ for (let i = 0; i < 100; i++) {
 job.polygon(points)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.circle(centerX, centerY, radius, sides = 100)`
@@ -455,7 +455,7 @@ job.circle(x, y, 50)
 job.circle(x, y, 50, 3) // this is in fact a triangle
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.ellipse(centerX, centerY, width, height, sides = 100)`
@@ -467,7 +467,7 @@ job.ellipse(10, 100, 50, 10)
 job.ellipse(100, 10, 50, 10, 8) // an ellipse with 8 sides
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.text(string, x, y, fontsize = 10)`
@@ -479,7 +479,7 @@ const job = plotter.Job('my-awesome-text')
 job.text('hello world !', 100, 50)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.svg(path, transformations)`
@@ -510,7 +510,7 @@ job.svg('heart.svg', {
 
 The `transformation.origin` object defines a point of coordinates between `0` and `1`, `[0, 0]` beeing the top left corner and `[1, 1]` the bottom right one.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `job.addToBuffer(cmd)`
@@ -523,7 +523,7 @@ let GCode = 'G28'
 job.addToBuffer(GCode)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: data`
@@ -537,7 +537,7 @@ The `data` event's callback is called whith a `data` object when a new command i
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -561,7 +561,7 @@ const turtle = plotter.Turtle('my-turtle', {
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -574,7 +574,7 @@ const turtle = plotter.Turtle('my-turtle')
 console.log(turtle.getName()) // my-turtle
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -588,7 +588,7 @@ let commands = turtle.getBuffer()
 console.log('this turtle has' + commands.length + 'commands !')
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -606,28 +606,28 @@ turtle.forward(10)
 console.log(turtle.position) // [10, 0]
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
 ### `turtle.x`
 Get the current `x` coordinate of the `turtle`. This is a shorthand for `turtle.position.x`
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
 ### `turtle.y`
 Get the current `y` coordinate of the `turtle`. This is a shorthand for `turtle.position.y`
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
 ### `turtle.angle`
 Get the current angle of the `turtle` in degrees. Works like `turtle.position`.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -650,7 +650,7 @@ const turtle = plotter.Turtle('my-turtle', {
 turtle.home() // turtle is now back at [0, 0] with an angle of 90 degrees
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -663,7 +663,7 @@ turtle.up()
       .forward(10) // no drawing here
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -678,7 +678,7 @@ turtle.up()
       .forward(10) // ...but not here
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -690,7 +690,7 @@ const turtle = plotter.Turtle('my-turtle')
 turtle.forward(100)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -702,14 +702,14 @@ const turtle = plotter.Turtle('my-turtle')
 turtle.backward(100)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
 ### `turtle.back(distance)`
 Shorthand for `turtle.backward(distance)`.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -721,7 +721,7 @@ const turtle = plotter.Turtle('my-turtle')
 turtle.left(90)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -733,7 +733,7 @@ const turtle = plotter.Turtle('my-turtle')
 turtle.right(90)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -749,7 +749,7 @@ turtle.up()
       .setXY(0, 0) // move the turtle at its original position
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -775,7 +775,7 @@ turtle.repeat(100, (turtle, repcount) => {
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -819,7 +819,7 @@ turtle.square(20)  // draw a square of length 20
 turtle.square(100) // draw a square of length 100
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 
@@ -840,7 +840,7 @@ turtle.forget('square')
 turtle.square() // throw "TypeError: turtle.square is not a function"
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: data`
@@ -854,7 +854,7 @@ The `data` event's callback is called whith a `data` object when a new command i
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `var serial = plotter.Serial(port, options)`
@@ -872,7 +872,7 @@ const serial = plotter.Serial('/dev/tty.wchusbserial1410', {
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.connected` 
@@ -893,7 +893,7 @@ serial.disconnect()
 console.log(serial.connected) // false
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.paused`
@@ -911,7 +911,7 @@ serial.resume()
 console.log(serial.paused) // false
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.send(job, streamed = false)`
@@ -982,7 +982,7 @@ serial
   });
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.sendList([job1, job2, ...])`
@@ -1006,7 +1006,7 @@ serial
   })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.end(job)`
@@ -1048,7 +1048,7 @@ serial.connect().then(() => {
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.connect()`
@@ -1059,7 +1059,7 @@ const serial = plotter.Serial('/dev/tty.wchusbserial1410')
 serial.connect()
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.disconnect()`
@@ -1072,7 +1072,7 @@ serial.connect()
 serial.disconnect()
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.pause()`
@@ -1089,7 +1089,7 @@ setTimeout(function() {
 }, 5000)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.resume()`
@@ -1108,7 +1108,7 @@ someObject.on('someEvent', (data) => {
 });
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `serial.sendCommand(command)`
@@ -1125,37 +1125,37 @@ if (!serial.connected) {
 serial.sendCommand(hackyCommand)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: error`
 The `error` event's callback is called with an error object when a serial error occurs.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: connect`
 The `connect` event's callback is called when the serial communication is established.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: disconnect`
 The `disconnect` event's callback is called when the serial communication is closed.
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: pause`
 The `pause` event's callback is called when the current serial communication is paused, either by [`serial.pause()`](#serialpause) or by [`job.wait()`](#jobwait).
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: resume`
 The `resume` event's callback is called when the current paused serial communication is resumed, either by [`serial.resume()`](#serialresume) or by resolving [`job.wait()`](#jobwait).
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: job-start`
@@ -1168,7 +1168,7 @@ The `job-start` event's callback is called with a `data` object when a `job` sta
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: job-progress`
@@ -1187,7 +1187,7 @@ The `job-progress` event's callback is called whith a `data` object when a new c
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `Event: job-end`
@@ -1200,7 +1200,7 @@ The `job-done` event's callback is called with a `data` object when a `job` is e
 }
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `var server = plotter.Server(address, options)`
@@ -1214,7 +1214,7 @@ const server = plotter.Server('xy-server.local', {
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `server.queue(job, callback)`
@@ -1234,7 +1234,7 @@ server.queue(job, (success) => {
 
 
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `var file = plotter.File()`
@@ -1244,7 +1244,7 @@ const plotter = require('xy-plotter')()
 const file = plotter.File()
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `file.save(job, path)`
@@ -1256,7 +1256,7 @@ const job = plotter.Job('my-drawing')
 file.save(job, '/path/to/the/file.json')
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `file.load(path)`
@@ -1267,7 +1267,7 @@ const file = plotter.File()
 const job = file.load('/path/to/the/file.json')
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `file.export(job, path, options)`
@@ -1292,7 +1292,7 @@ file.export(job, '/path/to/the/image.png', {
 })
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `var stats = plotter.Stats(job)`
@@ -1303,7 +1303,7 @@ const job = plotter.Job('my-drawing')
 const stats = plotter.Stats(job)
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `stats.getDistance()`
@@ -1316,7 +1316,7 @@ const stats = plotter.Stats(job)
 console.log('The pen will travel ' + stats.getDistance() + 'mm during this job')
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `stats.getDuration()`
@@ -1343,7 +1343,7 @@ console.log(stats.getDuration())
 } */
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
 
 ---
 ### `stats.getBenchmark()`
@@ -1399,4 +1399,4 @@ console.log(stats.getBenchmark())
 } */
 ```
 
-[⬆ back to top](#table-of-contents)
+[⬆ back to top](#)
