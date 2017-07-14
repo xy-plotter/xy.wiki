@@ -534,8 +534,8 @@ The `transformation.origin` object defines a point of coordinates between `0` an
 [⬆ back to top](#table-of-contents)
 
 ---
-### `job.addToBuffer(message)`
-Add the specified `message` to the `job`'s buffer. Useful if you modify the plotter's firmware.
+### `job.addToBuffer(cmd)`
+Add the specified `cmd` to the `job`'s buffer. Useful if you modify the plotter's firmware.
 
 ```js
 const job = plotter.Job('my-awesome-drawing')
@@ -868,24 +868,48 @@ const serial = plotter.Serial('/dev/tty.wchusbserial1410', {
 [⬆ back to top](#table-of-contents)
 
 ---
-### `serial.send(job)`
-Open the serial port specified in `const serial = plotter.Serial(port, options)`, send a `job` through it and resolve a Promise when the `job` is done.
+### `serial.send(job, streamed = false)`
+Send `job` through the serial port specified in `const serial = plotter.Serial(port, options)`. Return a [Promise object](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise) resolved when `job` is ended.
 
-If `serial.options.disconnectOnJobEnd` is set to `true`, the serial port is automatically closed when the `job` is done.
+If `streamed` is set to `true`, switch the serial communication to a _"realtime job streaming"_, where `Serial` listens to changes in the `job` internal buffer (see example below).
 
-###### basic chaining
+If the serial port has not been opened prior to this, automatically open the port by calling [`serial.connect()`](#serialconnect)
+
+When the `job` is done, and if `serial.options.disconnectOnJobEnd` is set to `true`, automatically close the port by calling [`serial.disconnect()`](#serialdisconnect)
+
+###### basic Promise chaining
 ```js
 const serial = plotter.Serial('/dev/tty.wchusbserial1410')
 
 const job1 = plotter.Job('job-number-1')
 serial
   .send(job1)
-  .then(() => {
-    console.log('job-numer-1 is done !')
+  .then(j => {
+    console.log(`${j.getName()} is done !``)
   });
 ```
 
-###### multilple job
+###### realtime job streaming mode
+```js
+const serial = plotter.Serial('/dev/tty.wchusbserial1410')
+const job = plotter.Job('realtime-random-strokes')
+
+serial
+  .send(job, true)
+  .then(j => {
+    console.log(`'${j.getName()}' streaming has been terminated.`)
+  })
+
+setInterval(() => {
+  let x = Math.random() * plotter.width
+  let y = Math.random() * plotter.height
+  job.move(x, y)  
+}, 1000)
+
+```
+
+
+###### multiple jobs
 ```js
 const serial = plotter.Serial('/dev/tty.wchusbserial1410')
 
@@ -893,8 +917,8 @@ const job1 = plotter.Job('job-number-1')
 const job2 = plotter.Job('job-number-2')
 serial
   .send(job1)
-  .then(() => {
-    console.log('job-number-1 is done, starting job-number-2 !')
+  .then(j => {
+    console.log(`${j.getName()} is done, starting job-number-2 !`j`)
     serial.send(job2)
   })
 ```
@@ -903,15 +927,14 @@ serial
 ```js
 const serial = plotter.Serial('/dev/tty.wchusbserial1410', {disonnectOnJobEnd: false})
 
-const job1 = plotter.Job('job-number-1')
+const job = plotter.Job('my-awesome-job')
 serial
-  .send(job1)
-  .then(() => {
-    console.log('job-numer-1 is done !')
+  .send(job)
+  .then(j => {
+    console.log(`${j.getName()} is done !``)
     serial.disconnect()
   });
 ```
-
 
 [⬆ back to top](#table-of-contents)
 
@@ -935,6 +958,48 @@ serial
     console.log('all jobs done !')
     serial.disconnect()
   })
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `serial.end(job)`
+If `job` is being sent or streamed via [`serial.send(job)`](#serialsendjobstreamed-false), end it by emitting a `job-end` event.
+
+###### cancel sent job
+```js
+const serial = plotter.Serial('/dev/tty.wchusbserial1410')
+const job = plotter.Job('my-soon-to-die-job')
+
+serial.send(job)
+
+something.on('event', () => serial.end(job))
+```
+
+###### terminate realtime job streaming
+```js
+const serial = plotter.Serial('/dev/tty.wchusbserial1410')
+const job = plotter.Job('my-soon-to-die-job')
+
+// manually connect and use Promise.resolve to begin interval 
+// when the plotter is ready, whereas when the script starts
+serial.connect().then(() => {
+  serial
+    .send(job, true) // serial.send(job, true) to stream
+    .then(j => {
+      console.log(`'${j.getName()}' has ended.`)
+      clearInterval(randomStrokes)
+    })
+
+  let randomStrokes = setInterval(() => {
+    let x = Math.random() * plotter.width
+    let y = Math.random() * plotter.height
+    job.pen_down().move(x, y)
+  }, 3000)
+
+  // end the stream one minute after it starts
+  setTimeout(() => serial.end(job), 60000)
+})
 ```
 
 [⬆ back to top](#table-of-contents)
@@ -1034,10 +1099,10 @@ console.log(serial.paused) // false
 [⬆ back to top](#table-of-contents)
 
 ---
-### `serial.sendMessage(message)`
-Send a custom `message` through the serial port specified in `const serial = plotter.Serial(port, options)`. Useful if you modify the plotter's firmware.
+### `serial.sendCommand(command)`
+Send a custom `command` through the serial port specified in `const serial = plotter.Serial(port, options)`. Useful if you modify the plotter's firmware.
 
-<sup>_Note: you need to have the port open in order to send the message._</sup>
+<sup>_Note: you need to have the port open in order to send the command._</sup>
 ```js
 const serial = plotter.Serial('/dev/tty.wchusbserial1410')
 
@@ -1045,7 +1110,7 @@ const hackyCommand = 'G28'
 if (!serial.connected) {
   serial.connect()
 }
-serial.sendMessage(hackyCommand)
+serial.sendCommand(hackyCommand)
 ```
 
 [⬆ back to top](#table-of-contents)
