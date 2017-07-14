@@ -112,23 +112,29 @@ const job = plotter.Job('my-awesome-drawing')
 [⬆ back to top](#)
 
 ---
-### `job.getName()`
+### `job.name`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return the name of the `job`.
+
 ```js
 const job = plotter.Job('my-awesome-drawing')
 
-console.log(job.getName()) // my-awesome-drawing
+console.log(job.name) // my-awesome-drawing
 ```
 
 [⬆ back to top](#)
 
 ---
-### `job.getBuffer()`
-Return the commands buffer of the `job`.
+### `job.buffer`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
+Return a copy of the internal commands buffer array of the `job`.
+
 ```js
 const job = plotter.Job('my-awesome-drawing')
 
-let commands = job.getBuffer()
+let commands = job.buffer
 console.log('this job has' + commands.length + 'commands !')
 ```
 
@@ -565,26 +571,30 @@ const turtle = plotter.Turtle('my-turtle', {
 
 ---
 
-### `turtle.getName()`
+### `turtle.name`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return the name of the `turtle`.
 
 ```js
 const turtle = plotter.Turtle('my-turtle')
 
-console.log(turtle.getName()) // my-turtle
+console.log(turtle.name) // my-turtle
 ```
 
 [⬆ back to top](#)
 
 ---
 
-### `turtle.getBuffer()`
-Return the commands buffer of the `turtle`.
+### `turtle.buffer`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
+Return a copy of the internal ommands buffer array of the `turtle`.
 
 ```js
 const turtle = plotter.Turtle('my-turtle')
 
-let commands = turtle.getBuffer()
+let commands = turtle.buffer
 console.log('this turtle has' + commands.length + 'commands !')
 ```
 
@@ -878,7 +888,6 @@ const serial = plotter.Serial('/dev/tty.wchusbserial1410', {
 ### `serial.connected` 
 <sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
 
-
 Return `true` of `false` depending on whether the serial port is open or not.
 
 <sup>_Note: during connection, the plotter is going home before handshaking, so you should test if `serial.connected == true` before doing something hacky on the serial port._</sup>
@@ -931,7 +940,7 @@ const job1 = plotter.Job('job-number-1')
 serial
   .send(job1)
   .then(j => {
-    console.log(`${j.getName()} is done !``)
+    console.log(`${j.name} is done !``)
   });
 ```
 
@@ -943,7 +952,7 @@ const job = plotter.Job('realtime-random-strokes')
 serial
   .send(job, true)
   .then(j => {
-    console.log(`'${j.getName()}' streaming has been terminated.`)
+    console.log(`'${j.name}' streaming has been terminated.`)
   })
 
 setInterval(() => {
@@ -964,7 +973,7 @@ const job2 = plotter.Job('job-number-2')
 serial
   .send(job1)
   .then(j => {
-    console.log(`${j.getName()} is done, starting job-number-2 !`j`)
+    console.log(`${j.name} is done, starting job-number-2 !`j`)
     serial.send(job2)
   })
 ```
@@ -977,7 +986,7 @@ const job = plotter.Job('my-awesome-job')
 serial
   .send(job)
   .then(j => {
-    console.log(`${j.getName()} is done !``)
+    console.log(`${j.name} is done !``)
     serial.disconnect()
   });
 ```
@@ -1033,7 +1042,7 @@ serial.connect().then(() => {
   serial
     .send(job, true) // serial.send(job, true) to stream
     .then(j => {
-      console.log(`'${j.getName()}' has ended.`)
+      console.log(`'${j.name}' has ended.`)
       clearInterval(randomStrokes)
     })
 
