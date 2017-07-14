@@ -22,6 +22,8 @@ const plotter = require('xy-plotter')({
 
 ---
 ### `plotter.width`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return the width of the plotter's drawing area. Default is 310 mm.
 ```js
 const plotter = require('xy-plotter')()
@@ -33,6 +35,8 @@ console.log(plotter.width) // 310
 
 ---
 ### `plotter.height`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return the height of the plotter's drawing area. Default is 380 mm.
 ```js
 const plotter = require('xy-plotter')()
@@ -44,6 +48,8 @@ console.log(plotter.height) // 380
 
 ---
 ### `plotter.config`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return an object containing the actual configuration of the plotter.
 ```js
 const plotter = require('xy-plotter')({ decimals : 4 })
@@ -64,6 +70,8 @@ console.log(plotter.config)
 
 ---
 ### `plotter.defaultConfig`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return an object containing the default configuration of the plotter.
 ```js
 const plotter = require('xy-plotter')({ decimals : 4 })
@@ -83,38 +91,9 @@ console.log(plotter.defaultConfig)
 [⬆ back to top](#table-of-contents)
 
 ---
-### `plotter.emitter`
-Exposes the `plotter` instance of the Node.js `EventEmitter` module. For more details on events, see [Node.js API](https://nodejs.org/api/events.html)
+### EventEmitter
 
-[⬆ back to top](#table-of-contents)
-
----
-### `plotter.on(eventName, listener)`
-Shorthand for `plotter.emitter.on(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_on_eventname_listener)
-
-[⬆ back to top](#table-of-contents)
-
----
-### `plotter.addListener(eventName, listener)`
-Shorthand for `plotter.emitter.addListener(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_addlistener_eventname_listener)
-
-[⬆ back to top](#table-of-contents)
-
----
-### `plotter.once(eventName, listener)`
-Shorthand for `plotter.emitter.once(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_once_eventname_listener)
-
-[⬆ back to top](#table-of-contents)
-
----
-### `plotter.emit(eventName[, ...args])`
-Shorthand for `plotter.emitter.emit(eventName[, ...args])`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_emit_eventname_args)
-
-[⬆ back to top](#table-of-contents)
-
----
-### `plotter.removeListener(eventName, listener)`
-Shorthand for `plotter.emitter.removeListener(eventName, listener)`. See [Node.js API](https://nodejs.org/api/events.html#events_emitter_removelistener_eventname_listener)
+Each `plotter` submodule (`plotter.Job`, `plotter.Turtle`, `plotter.Serial`, etc) exposes a [Tiny-Emitter](https://github.com/scottcorgan/tiny-emitter) instance, and can be used to subscribe/unsubscribe from events emitted by this submodule, or emit custom events.
 
 [⬆ back to top](#table-of-contents)
 
@@ -547,6 +526,20 @@ job.addToBuffer(GCode)
 [⬆ back to top](#table-of-contents)
 
 ---
+### `Event: data`
+The `data` event's callback is called whith a `data` object when a new command is pushed to the `job`'s buffer.
+
+###### data object
+```js
+{
+  cmd: 'cmd', // the pushed command
+  buffer: [...], // the current buffer
+}
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
 
 ### `var turtle = plotter.Turtle(turtleName, options)`
 Instantiate a new `turtle` with the name `turtleName`.
@@ -850,6 +843,20 @@ turtle.square() // throw "TypeError: turtle.square is not a function"
 [⬆ back to top](#table-of-contents)
 
 ---
+### `Event: data`
+The `data` event's callback is called whith a `data` object when a new command is pushed to the `turtle`'s buffer.
+
+###### data object
+```js
+{
+  cmd: 'cmd', // the pushed command
+  buffer: [...], // the current buffer
+}
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
 ### `var serial = plotter.Serial(port, options)`
 Instantiate a `serial` object on `port`. 
 
@@ -863,6 +870,45 @@ const serial = plotter.Serial('/dev/tty.wchusbserial1410', {
   progressBar: true,          // output job progress in the TTY
   disconnectOnJobEnd: true    // auto close the serial port at the end of a job
 })
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `serial.connected` 
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
+
+Return `true` of `false` depending on whether the serial port is open or not.
+
+<sup>_Note: during connection, the plotter is going home before handshaking, so you should test if `serial.connected == true` before doing something hacky on the serial port._</sup>
+
+```js
+const serial = plotter.Serial('/dev/tty.wchusbserial1410')
+
+serial.connect()
+console.log(serial.connected) // true 
+
+serial.disconnect()
+console.log(serial.connected) // false
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `serial.paused`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
+Return `true` of `false` depending on whether the current serial communication is paused or not.
+
+```js
+const serial = plotter.Serial('/dev/tty.wchusbserial1410')
+
+serial.pause()
+console.log(serial.paused) // true 
+
+serial.resume()
+console.log(serial.paused) // false
 ```
 
 [⬆ back to top](#table-of-contents)
@@ -1029,24 +1075,6 @@ serial.disconnect()
 [⬆ back to top](#table-of-contents)
 
 ---
-### `serial.connected`
-Return `true` of `false` depending on whether the serial port is open or not.
-
-<sup>_Note: during connection, the plotter is going home before handshaking, so you should test if `serial.connected == true` before doing something hacky on the serial port._</sup>
-
-```js
-const serial = plotter.Serial('/dev/tty.wchusbserial1410')
-
-serial.connect()
-console.log(serial.connected) // true 
-
-serial.disconnect()
-console.log(serial.connected) // false
-```
-
-[⬆ back to top](#table-of-contents)
-
----
 ### `serial.pause()`
 Pause the current serial communication. For pausing the serial in the context of job buffer, see [`job.wait()`](#jobwait).
 
@@ -1083,22 +1111,6 @@ someObject.on('someEvent', (data) => {
 [⬆ back to top](#table-of-contents)
 
 ---
-### `serial.paused`
-Return `true` of `false` depending on whether the current serial communication is paused or not.
-
-```js
-const serial = plotter.Serial('/dev/tty.wchusbserial1410')
-
-serial.pause()
-console.log(serial.paused) // true 
-
-serial.resume()
-console.log(serial.paused) // false
-```
-
-[⬆ back to top](#table-of-contents)
-
----
 ### `serial.sendCommand(command)`
 Send a custom `command` through the serial port specified in `const serial = plotter.Serial(port, options)`. Useful if you modify the plotter's firmware.
 
@@ -1111,6 +1123,81 @@ if (!serial.connected) {
   serial.connect()
 }
 serial.sendCommand(hackyCommand)
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: error`
+The `error` event's callback is called with an error object when a serial error occurs.
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: connect`
+The `connect` event's callback is called when the serial communication is established.
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: disconnect`
+The `disconnect` event's callback is called when the serial communication is closed.
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: pause`
+The `pause` event's callback is called when the current serial communication is paused, either by [`serial.pause()`](#serialpause) or by [`job.wait()`](#jobwait).
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: resume`
+The `resume` event's callback is called when the current paused serial communication is resumed, either by [`serial.resume()`](#serialresume) or by resolving [`job.wait()`](#jobwait).
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: job-start`
+The `job-start` event's callback is called with a `data` object when a `job` starts.
+
+###### data object
+```js
+{
+  job: plotter.job  // the job object
+}
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: job-progress`
+The `job-progress` event's callback is called whith a `data` object when a new command is sent to the plotter in the context of a `job`.
+
+###### data object
+```js
+{
+  job: plotter.job, // the job object
+  cmd: 'G1 0 0',    // the command sent to the plotter
+  progress: {
+    total: 10,      // the total length of commands in the buffer
+    elapsed: 2,     // the length of commands already sent
+    remaining: 8,   // the length of remaining commands to send
+  }
+}
+```
+
+[⬆ back to top](#table-of-contents)
+
+---
+### `Event: job-end`
+The `job-done` event's callback is called with a `data` object when a `job` is ended, either because it is finished or because it has been cancelled by calling [`serial.end(job)`](#serialendjob).
+
+###### data object
+```js
+{
+  job: plotter.job // the job object
+}
 ```
 
 [⬆ back to top](#table-of-contents)
@@ -1310,122 +1397,6 @@ console.log(stats.getBenchmark())
     lerp: function(x) { return 58.2018 - x; }
   }
 } */
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: error`
-The `error` event's callback is called when an error occurs.
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('error', err => {
-  console.log('an error occured', err)
-})
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: connect`
-The `connect` event's callback is called when the serial communication is established.
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('connect', () => {
-  console.log('connected !')
-})
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: disconnect`
-The `connect` event's callback is called when the serial communication is closed.
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('disconnect', () => {
-  console.log('disconnected.')
-});
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: pause`
-The `pause` event's callback is called when the current serial communication is paused, either by [`serial.pause()`](#serialpause) or by [`job.wait()`](#jobwait).
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('pause', () => {
-  console.log('paused.')
-})
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: resume`
-The `resume` event's callback is called when the current paused serial communication is resumed, either by [`serial.resume()`](#serialresume) or by resolving [`job.wait()`](#jobwait).
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('resume', () => {
-  console.log('resumed.')
-})
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: job-start`
-The `job-start` event's callback is called when a `job` starts.
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('job-start', (data) => {
-  console.log(data.job) // the job object
-})
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: job-progress`
-The `job-progress` event's callback is called when a new command is sent to the plotter in the context of a `job`.
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('job-progress', (data) => {
-  console.log(data.job) // the job object
-  console.log(data.cmd) // the command sent to the plotter
-  console.log(data.progress.total) // the total length of commands in the buffer
-  console.log(data.progress.elapsed) // the length of commands already sent
-  console.log(data.progress.remaining) // the lenght of remaining commands to send
-})
-```
-
-[⬆ back to top](#table-of-contents)
-
----
-### `Event: job-done`
-The `job-done` event's callback is called when a `job` is done.
-
-```js
-const plotter = require('xy-plotter')
-
-plotter.on('job-done', (data) => {
-  console.log(data.job) // the job object
-})
 ```
 
 [⬆ back to top](#table-of-contents)
