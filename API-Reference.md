@@ -474,7 +474,7 @@ job.ellipse(100, 10, 50, 10, 8) // an ellipse with 8 sides
 ### `job.text(string, x, y, options)`
 Draw the given `string` at the coordinates `x, y`, `x` being the left side of the text, and `y` its baseline. 
 
-The default font file is a [CamBam Font](http://www.mrrace.com/CamBam_Fonts/).
+The default font file is [CamBam Stick Font 3](http://www.mrrace.com/CamBam_Fonts/).
 
 ```js
 const job = plotter.Job('my-awesome-text')
@@ -491,7 +491,7 @@ job.text('hello world !', 100, 50, {
 ### `job.svg(path, transformations)`
 Draw the given SVG file. The optional `transformations` object allows multiple manipulation of position, angle, scale and transformation origin. See the examples below for usage. 
 
-<sup>_Note: the coordinates of the SVG will be interpreted as millimeters : a rectangle of `100px` by `200px` will be drawn as a rectangle of `100mm` by `200mm._</sup>
+<sup>_Note: the coordinates of the SVG will be interpreted as millimeters : a rectangle of `100px` by `200px` will be drawn as a rectangle of `100mm` by `200mm`._</sup>
 
 ###### basic example
 ```js
