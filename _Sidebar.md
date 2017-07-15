@@ -71,17 +71,14 @@
   - [`Event: 'job-end'`](/arnaudjuracek/xy/wiki/API-reference#event-end)
 + **[`plotter.Server()`](/arnaudjuracek/xy/wiki/API-reference#var-server--plotterserveraddress-options)**
   - [`server.queue()`](/arnaudjuracek/xy/wiki/API-reference#serverqueuejob-callback)
-  - [`Event: ''`](/arnaudjuracek/xy/wiki/API-reference#)
 + **[`plotter.File()`](/arnaudjuracek/xy/wiki/API-reference#var-file--plotterfile)**
   - [`file.save()`](/arnaudjuracek/xy/wiki/API-reference#filesavejob-path)
   - [`file.load()`](/arnaudjuracek/xy/wiki/API-reference#fileloadpath)
   - [`file.export()`](/arnaudjuracek/xy/wiki/API-reference#fileexportjob-path-options)
-  - [`Event: ''`](/arnaudjuracek/xy/wiki/API-reference#)
 + **[`plotter.Stats()`](/arnaudjuracek/xy/wiki/API-reference#var-stats--plotterstatsjob)**
   - [`stats.getDistance()`](/arnaudjuracek/xy/wiki/API-reference#statsgetdistance)
   - [`stats.getDuration()`](/arnaudjuracek/xy/wiki/API-reference#statsgetduration)
   - [`stats.getBenchmark()`](/arnaudjuracek/xy/wiki/API-reference#statsgetbenchmark)
-  - [`Event: ''`](/arnaudjuracek/xy/wiki/API-reference#)
 
 # Examples
 - [Basic usage](/arnaudjuracek/xy/wiki/Examples#basic-usage)
