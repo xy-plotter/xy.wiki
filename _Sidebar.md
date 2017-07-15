@@ -26,7 +26,7 @@
   - [`job.polygon()`](/arnaudjuracek/xy/wiki/API-reference#jobpolygonpoints)
   - [`job.circle()`](/arnaudjuracek/xy/wiki/API-reference#jobcirclecenterx-centery-radius-sides--100)
   - [`job.ellipse()`](/arnaudjuracek/xy/wiki/API-reference#jobellipsecenterx-centery-width-height-sides--100)
-  - [`job.text()`](/arnaudjuracek/xy/wiki/API-reference#jobtextstring-x-y-fontsize--10)
+  - [`job.text()`](/arnaudjuracek/xy/wiki/API-reference#jobtextstring-x-y-options)
   - [`job.svg()`](/arnaudjuracek/xy/wiki/API-reference#jobsvgpath-transformations)
   - [`job.addToBuffer()`](/arnaudjuracek/xy/wiki/API-reference#jobaddtobuffercmd)
   - [`Event: 'data'`](/arnaudjuracek/xy/wiki/API-reference##event-data)

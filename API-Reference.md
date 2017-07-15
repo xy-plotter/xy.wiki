@@ -471,13 +471,18 @@ job.ellipse(100, 10, 50, 10, 8) // an ellipse with 8 sides
 [⬆ back to top](#)
 
 ---
-### `job.text(string, x, y, fontsize = 10)`
-Draw the given `string` at the coordinates `x, y`, `x` being the left side of the text, and `y` its baseline. An optionnal `fontsize` parameter allows you to specify the size of the text in millimeters.
+### `job.text(string, x, y, options)`
+Draw the given `string` at the coordinates `x, y`, `x` being the left side of the text, and `y` its baseline. 
+
+The default font file is a [CamBam Font](http://www.mrrace.com/CamBam_Fonts/).
 
 ```js
 const job = plotter.Job('my-awesome-text')
 
-job.text('hello world !', 100, 50)
+job.text('hello world !', 100, 50, {
+  fontSize: 10,                  // height of the text in millimeters (default 10)
+  fontFile: 'path/to/myFont.otf' // support for WOFF, OTF, TTF via opentype.js
+})
 ```
 
 [⬆ back to top](#)
