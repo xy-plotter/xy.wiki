@@ -216,11 +216,6 @@ job.optimize({
 [⬆ back to top](#)
 
 ---
-### ~~`job.getPosition()`~~
-
-[⬆ back to top](#)
-
----
 ### `job.pen_up(force_motion = false)`
 Lift up the plotter's pen by moving its servo to `plotter.pen_positions.up` degrees.
 

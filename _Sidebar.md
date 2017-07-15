@@ -11,7 +11,6 @@
   - [`job.setSpeed()`](/arnaudjuracek/xy/wiki/API-reference#jobsetspeedspeedpercent)
   - [`job.resetSpeed()`](/arnaudjuracek/xy/wiki/API-reference#jobresetspeed)
   - [`job.optimize()`](/arnaudjuracek/xy/wiki/API-reference#joboptimizeoptions)
-  - ~~[`job.getPosition()`](/arnaudjuracek/xy/wiki/API-reference#jobgetposition)~~
   - [`job.pen_up()`](/arnaudjuracek/xy/wiki/API-reference#jobpen_upforce_motion--false)
   - [`job.pen_down()`](/arnaudjuracek/xy/wiki/API-reference#jobpen_downforce_motion--false)
   - [`job.pen()`](/arnaudjuracek/xy/wiki/API-reference#jobpenposition)
