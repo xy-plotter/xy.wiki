@@ -172,9 +172,9 @@ for (let i = 0; i < 100; i += margin) {
 job.pen_up();
 
 let stats = plotter.Stats(job)
-let duration = stats.getDuration()
+let duration = stats.duration
 console.log(`Some stats before starting "${job.getName()}" :`)
-console.log(`the pen will run a total of ${stats.getDistance()} mm,`)
+console.log(`the pen will run a total of ${stats.distance} mm,`)
 console.log(`in about ${duration.estimation.value} seconds (${duration.estimation.formatted}).`)
 console.log(`Let's say between ${duration.min.formatted} and ${duration.max.formatted} to be sure.`)
 console.log(`Now Let's draw !\n`)

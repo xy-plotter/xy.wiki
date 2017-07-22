@@ -1323,27 +1323,31 @@ const stats = plotter.Stats(job)
 [⬆ back to top](#)
 
 ---
-### `stats.getDistance()`
+### `stats.distance`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
 Return the distance travelled by the pen during the `job` specified in the `stats` object.
 ```js
 const plotter = require('xy-plotter')()
 const job = plotter.Job('my-drawing')
 const stats = plotter.Stats(job)
 
-console.log('The pen will travel ' + stats.getDistance() + 'mm during this job')
+console.log('The pen will travel ' + stats.distance + 'mm during this job')
 ```
 
 [⬆ back to top](#)
 
 ---
-### `stats.getDuration()`
-Return an object which contains informations about the duration of the `job` specified in the `stats` object.
+### `stats.duration`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
+
+Return an object containing informations about the duration of the `job` specified in the `stats` object.
 ```js
 const plotter = require('xy-plotter')()
 const job = plotter.Job('my-drawing')
 const stats = plotter.Stats(job)
 
-console.log(stats.getDuration())
+console.log(stats.duration)
 /* { 
   estimation: { 
     value: 1641, 
@@ -1363,9 +1367,10 @@ console.log(stats.getDuration())
 [⬆ back to top](#)
 
 ---
-### `stats.getBenchmark()`
+### `stats.benchmark`
+<sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
 
-Return an object which contains the benchmark used to estimate the duration of the any `job`.
+Return an object containing the benchmark used to estimate the duration of the any `job`.
 
 <sup>_Note: this benchmark has been made with my very own setup, and may differ on other setups._</sup>
 
@@ -1374,7 +1379,7 @@ const plotter = require('xy-plotter')()
 const job = plotter.Job('my-drawing')
 const stats = plotter.Stats(job)
 
-console.log(stats.getBenchmark())
+console.log(stats.benchmark)
 /* {
   // benchmark with a movement distance of 380mm
   duration: [
@@ -1414,6 +1419,49 @@ console.log(stats.getBenchmark())
     lerp: function(x) { return 58.2018 - x; }
   }
 } */
+```
+
+[⬆ back to top](#)
+
+---
+### `stats.refresh()`
+Recalculate all the stats and return the stats object.
+
+```js
+const plotter = require('xy-plotter')()
+const job = plotter.Job('my-drawing')
+const stats = plotter.Stats(job)
+
+console.log(stats.distance)
+
+// ...
+// some modifications to the job's buffer
+// ...
+
+console.log(stats.refresh().distance) // get the new distance
+```
+
+[⬆ back to top](#)
+
+---
+### `stats.pretty(printer = console.log, emoji = true)`
+Pretty print the stats using the specified printer function. The emoji prefixes can be disabled by calling `stats.pretty(console.log, false)`
+
+###### basic example
+```js
+const plotter = require('xy-plotter')()
+const job = plotter.Job('my-drawing')
+const stats = plotter.Stats(job)
+
+stats.pretty() 
+```
+###### using another printer function, and no emojis
+```js
+const plotter = require('xy-plotter')()
+const job = plotter.Job('my-drawing')
+const stats = plotter.Stats(job)
+
+stats.pretty(console.warn, false)
 ```
 
 [⬆ back to top](#)

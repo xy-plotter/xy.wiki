@@ -76,9 +76,11 @@
   - [`file.load()`](/arnaudjuracek/xy/wiki/API-reference#fileloadpath)
   - [`file.export()`](/arnaudjuracek/xy/wiki/API-reference#fileexportjob-path-options)
 + **[`plotter.Stats()`](/arnaudjuracek/xy/wiki/API-reference#var-stats--plotterstatsjob)**
-  - [`stats.getDistance()`](/arnaudjuracek/xy/wiki/API-reference#statsgetdistance)
-  - [`stats.getDuration()`](/arnaudjuracek/xy/wiki/API-reference#statsgetduration)
-  - [`stats.getBenchmark()`](/arnaudjuracek/xy/wiki/API-reference#statsgetbenchmark)
+  - [`stats.distance`](/arnaudjuracek/xy/wiki/API-reference#statsdistance)
+  - [`stats.duration`](/arnaudjuracek/xy/wiki/API-reference#statsduration)
+  - [`stats.benchmark`](/arnaudjuracek/xy/wiki/API-reference#statsbenchmark)
+  - [`stats.refresh()`](/arnaudjuracek/xy/wiki/API-reference#statsrefresh)
+  - [`stats.pretty()`](/arnaudjuracek/xy/wiki/API-reference#statsprettyprinter--consolelog-emoji--true)
 
 # Examples
 - [Basic usage](/arnaudjuracek/xy/wiki/Examples#basic-usage)
