@@ -1370,7 +1370,7 @@ console.log(stats.duration)
 ### `stats.benchmark`
 <sub>_[`getter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)_</sub>
 
-Return an object containing the benchmark used to estimate the duration of the any `job`.
+Return an object containing the [benchmark](#jobsetspeedspeedpercent) used to estimate the duration of the `job`.
 
 <sup>_Note: this benchmark has been made with my very own setup, and may differ on other setups._</sup>
 
