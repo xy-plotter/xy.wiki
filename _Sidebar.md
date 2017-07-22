@@ -29,7 +29,7 @@
   - [`job.text()`](/arnaudjuracek/xy/wiki/API-reference#jobtextstring-x-y-options)
   - [`job.svg()`](/arnaudjuracek/xy/wiki/API-reference#jobsvgpath-transformations)
   - [`job.addToBuffer()`](/arnaudjuracek/xy/wiki/API-reference#jobaddtobuffercmd)
-  - [`Event: 'data'`](/arnaudjuracek/xy/wiki/API-reference##event-data)
+  - [`Event: 'data'`](/arnaudjuracek/xy/wiki/API-reference#event-data)
 + **[`plotter.Turtle()`](/arnaudjuracek/xy/wiki/API-reference#var-turtle--plotterturtleturtlename-options)**
   - [`turtle.name`](/arnaudjuracek/xy/wiki/API-reference#turtlename)
   - [`turtle.buffer`](/arnaudjuracek/xy/wiki/API-reference#turtlebuffer)
@@ -61,7 +61,7 @@
   - [`serial.pause()`](/arnaudjuracek/xy/wiki/API-reference#serialpause)
   - [`serial.resume()`](/arnaudjuracek/xy/wiki/API-reference#serialresume)
   - [`serial.sendCommand()`](/arnaudjuracek/xy/wiki/API-reference#serialsendcommandmessage)
-  - [`Event: 'error'`](/arnaudjuracek/xy/wiki/API-reference##event-error)
+  - [`Event: 'error'`](/arnaudjuracek/xy/wiki/API-reference#event-error)
   - [`Event: 'connect'`](/arnaudjuracek/xy/wiki/API-reference#event-connect)
   - [`Event: 'disconnect'`](/arnaudjuracek/xy/wiki/API-reference#event-disconnect)
   - [`Event: 'pause'`](/arnaudjuracek/xy/wiki/API-reference#event-pause)
