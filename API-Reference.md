@@ -1444,24 +1444,16 @@ console.log(stats.refresh().distance) // get the new distance
 [⬆ back to top](#)
 
 ---
-### `stats.pretty(printer = console.log, emoji = true)`
-Pretty print the stats using the specified printer function. The emoji prefixes can be disabled by calling `stats.pretty(console.log, false)`
+### `stats.pretty(emoji = true)`
+Return a pretty string of the stats. The emoji prefixes can be disabled by calling `stats.pretty(false)`
 
-###### basic example
 ```js
 const plotter = require('xy-plotter')()
 const job = plotter.Job('my-drawing')
 const stats = plotter.Stats(job)
 
-stats.pretty() 
-```
-###### using another printer function, and no emojis
-```js
-const plotter = require('xy-plotter')()
-const job = plotter.Job('my-drawing')
-const stats = plotter.Stats(job)
-
-stats.pretty(console.warn, false)
+console.log(stats.pretty())
+console.log(stats.pretty(false)) // no emojis
 ```
 
 [⬆ back to top](#)

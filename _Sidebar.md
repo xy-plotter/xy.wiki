@@ -80,7 +80,7 @@
   - [`stats.duration`](/arnaudjuracek/xy/wiki/API-reference#statsduration)
   - [`stats.benchmark`](/arnaudjuracek/xy/wiki/API-reference#statsbenchmark)
   - [`stats.refresh()`](/arnaudjuracek/xy/wiki/API-reference#statsrefresh)
-  - [`stats.pretty()`](/arnaudjuracek/xy/wiki/API-reference#statsprettyprinter--consolelog-emoji--true)
+  - [`stats.pretty()`](/arnaudjuracek/xy/wiki/API-reference#statsprettyemoji--true)
 
 # Examples
 - [Basic usage](/arnaudjuracek/xy/wiki/Examples#basic-usage)
