@@ -431,10 +431,7 @@ const job = plotter.Job('my-awesome-drawing')
 
 let points = []
 for (let i = 0; i < 100; i++) {
-  let point = {
-    x : Math.random() * plotter.width,
-    y : Math.random() * plotter.height
-  }
+  const point = [Math.random() * plotter.width, Math.random() * plotter.height]
   points.push(point)
 }
 
